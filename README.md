@@ -3,15 +3,15 @@ Fan-made, unofficial manual four-house sorting show. No account data, no questio
 
 ## Launch the live ceremony
 
-- **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=12)** — use the Xbox face buttons directly.
-- **[Laptop host console](https://lawsonmode.github.io/sorting-ceremony/?v=12)** — choose houses privately and open the linked TV stage on a second screen.
+- **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=13)** — use the Xbox face buttons directly.
+- **[Laptop host console](https://lawsonmode.github.io/sorting-ceremony/?v=13)** — choose houses privately and open the linked TV stage on a second screen.
 
 Both are public and require no sign-in.
 
 - [Xbox controller test](https://lawsonmode.github.io/sorting-ceremony/controller-test.html) — see locally whether Edge passes gamepad buttons.
-- [Xbox browsing controls fallback](https://lawsonmode.github.io/sorting-ceremony/?tv=1&controls=1&v=12) — point at a house and press A; controls hide during the show.
+- [Xbox browsing controls fallback](https://lawsonmode.github.io/sorting-ceremony/?tv=1&controls=1&v=13) — point at a house and press A; controls hide during the show.
 
-The TV route now defaults to an optimized rendering profile: faster panel motion, fewer confetti particles, smaller effect canvas, and no rotating glimmer. Game controls mode is still required for direct face buttons.
+The TV route now defaults to an optimized rendering profile: continuous high-contrast scrolling panels and perspective pennants, fewer confetti particles, a smaller effects canvas, and no rotating glimmer. Game controls mode is still required for direct face buttons.
 
 ## Laptop + extended display
 Open the main page, connect your display, select Win+P > Extend, click Open TV stage and move that popup to the TV. F11 or double-click gives fullscreen. Use host buttons or 1–4. Toggle suspense to skip the 3-second pause.
@@ -23,4 +23,4 @@ The TV stage intentionally fills the edges with house colors so a Hue HDMI Sync 
 
 Artwork generated for this fan experience; unbranded custom animal shields. No official logos or soundtracks.
 
-Music: click Enable music once to unlock browser audio (RB toggle may work after browser interaction). Original synthesized fantasy chamber music, 52-second loop, with a short reveal flourish. No film music. The linked stage uses the host's audio output, so select the TV/HDMI audio output on the laptop; direct TV mode plays its own music.
+Music: click Enable music once to unlock browser audio (RB toggle may work after browser interaction). Original 65-second orchestral fantasy score, separate trumpet-led fanfares for the four houses, and a different looping orchestral theme after each reveal. No film music. Resetting returns to the Great Hall score. The linked stage uses the host's audio output, so select the TV/HDMI audio output on the laptop; direct TV mode plays its own music.

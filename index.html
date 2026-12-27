@@ -206,6 +206,92 @@
 .performance-mode .stage[data-house="ravenclaw"].revealed .color-current{animation-duration:4.4s}
 .performance-mode .stage[data-house="hufflepuff"].revealed .color-current{animation-duration:4.8s}
 
+
+/* Infinity pennant lanes: cropped, composited colored surfaces move through
+   perspective at the screen perimeter. The center composition stays clear. */
+.hue-edgefield{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:0;transition:opacity .8s ease;--edgeColor:#b70f21;--edgeHot:#ff2637;--edgePattern:linear-gradient(135deg,#040404 16%,var(--edgeColor) 18%,var(--edgeHot) 40%,#030303 42%,#030303 60%,var(--edgeColor) 62%,var(--edgeHot) 85%,#030303 87%)}
+.stage.revealed .hue-edgefield{opacity:1}
+.stage[data-house="gryffindor"] .hue-edgefield{--edgeColor:#c70018;--edgeHot:#ff3043;--edgePattern:repeating-linear-gradient(140deg,#030303 0 15%,#c80318 15% 23%,#ff2540 24% 37%,#ce001c 38% 43%,#030303 44% 56%)}
+.stage[data-house="slytherin"] .hue-edgefield{--edgeColor:#009e42;--edgeHot:#13ed78;--edgePattern:conic-gradient(from 90deg,#020804 0deg 90deg,#13dd66 90deg 180deg,#020804 180deg 270deg,#009d3e 270deg 360deg)}
+.stage[data-house="ravenclaw"] .hue-edgefield{--edgeColor:#0349ee;--edgeHot:#367eff;--edgePattern:repeating-linear-gradient(90deg,#020308 0 13%,#0b3ad7 14% 23%,#3077ff 24% 36%,#0746fc 37% 42%,#020308 43% 55%)}
+.stage[data-house="hufflepuff"] .hue-edgefield{--edgeColor:#ffc400;--edgeHot:#fff044;--edgePattern:repeating-conic-gradient(from 45deg,#030303 0deg 90deg,#ffcc00 90deg 180deg,#030303 180deg 270deg,#ffe838 270deg 360deg)}
+.hue-lane{position:absolute;top:0;height:100%;width:34%;overflow:visible;pointer-events:none}
+.hue-lane.left{left:0}.hue-lane.right{right:0}
+.hue-pennant{position:absolute;width:85%;height:76%;top:10%;border:2px solid color-mix(in srgb,var(--edgeColor),#fff 18%);clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%);background-image:linear-gradient(0deg,#0009 0%,transparent 21%,transparent 77%,#0008 100%),var(--edgePattern);
+ background-size:100% 100%,100% 100%;background-position:center;box-shadow:inset 0 0 22px #0008;will-change:transform,opacity;opacity:0}
+.hue-lane.left .hue-pennant{left:-20%;transform-origin:100% 50%}
+.hue-lane.right .hue-pennant{right:-20%;transform-origin:0 50%}
+.stage[data-house="slytherin"] .hue-pennant,.stage[data-house="hufflepuff"] .hue-pennant{background-size:100% 100%,46% 31%}
+.stage.revealed .hue-lane.left .hue-pennant{animation:bannerRushL 5.2s var(--delay) linear infinite}
+.stage.revealed .hue-lane.right .hue-pennant{animation:bannerRushR 5.2s var(--delay) linear infinite}
+.hue-lane.left .hue-pennant:nth-child(1){--delay:0s}.hue-lane.left .hue-pennant:nth-child(2){--delay:-2.6s}
+.hue-lane.right .hue-pennant:nth-child(1){--delay:-1.3s}.hue-lane.right .hue-pennant:nth-child(2){--delay:-3.9s}
+/* Pennants grow from the distance and travel beyond the perimeter, where HDMI sync samples color. */
+@keyframes bannerRushL{
+ 0%{opacity:0;transform:translate3d(100%,-3%,0) scale(.22,.30) skewY(-12deg)}
+ 13%{opacity:.64}
+ 43%{opacity:.88;transform:translate3d(28%,-1%,0) scale(.62,.66) skewY(-8deg)}
+ 73%{opacity:.97;transform:translate3d(-22%,2%,0) scale(1.06,1.10) skewY(-4deg)}
+ 100%{opacity:0;transform:translate3d(-94%,4%,0) scale(1.50,1.43) skewY(0deg)}
+}
+@keyframes bannerRushR{
+ 0%{opacity:0;transform:translate3d(-100%,-3%,0) scale(.22,.30) skewY(12deg)}
+ 13%{opacity:.64}
+ 43%{opacity:.88;transform:translate3d(-28%,-1%,0) scale(.62,.66) skewY(8deg)}
+ 73%{opacity:.97;transform:translate3d(22%,2%,0) scale(1.06,1.10) skewY(4deg)}
+ 100%{opacity:0;transform:translate3d(94%,4%,0) scale(1.50,1.43) skewY(0deg)}
+}
+.edge-pool{position:absolute;height:27%;width:86%;left:7%;will-change:transform,opacity;opacity:0}
+.edge-pool.top{top:0;background:radial-gradient(ellipse at 25% 0%,#000 0%,#000c 21%,transparent 58%),radial-gradient(ellipse at 72% 0%,var(--edgeHot) 0%,var(--edgeColor) 26%,transparent 68%)}
+.edge-pool.bottom{bottom:0;background:radial-gradient(ellipse at 69% 100%,#000 0%,#000c 23%,transparent 66%),radial-gradient(ellipse at 22% 100%,var(--edgeHot) 0%,var(--edgeColor) 26%,transparent 65%)}
+.stage.revealed .edge-pool.top{animation:edgeSweep 4.2s ease-in-out infinite alternate}
+.stage.revealed .edge-pool.bottom{animation:edgeSweep 4.9s -1.9s ease-in-out infinite alternate-reverse}
+@keyframes edgeSweep{0%{transform:translateX(-31%);opacity:.68}100%{transform:translateX(31%);opacity:.96}}
+.performance-mode .hue-pennant{box-shadow:none;clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%)}
+@media(prefers-reduced-motion:reduce){.hue-edgefield{display:none!important}}
+
+
+/* Stark, seamless, one-direction scrolling patterns. Duplicate tiles are
+   exact repeats; animation is transform-only, without a reversing pan. */
+.stage.revealed .color-current,.performance-mode .stage.revealed .color-current{
+ inset:0!important;overflow:hidden;opacity:1;transform:none!important;background:none!important;
+ animation:none!important;will-change:auto;mix-blend-mode:normal
+}
+.stage.revealed .color-current::after{display:none!important}
+.pattern-track{position:absolute;top:0;left:0;width:100%;height:200%;display:grid;grid-template:repeat(2,1fr)/1fr;will-change:transform;backface-visibility:hidden}
+.pattern-tile{width:100%;height:100%;background-repeat:repeat;background-size:100% 50%;background-color:#000}
+.pattern-tile:nth-child(n+3){display:none}
+.stage[data-house="gryffindor"].revealed .pattern-track{animation:scrollUp 5.6s linear infinite}
+.stage[data-house="gryffindor"] .pattern-tile{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 360' preserveAspectRatio='none'%3E%3Cpath fill='%23000000' d='M0 0h1000v360H0z'/%3E%3Cpath fill='%23ff122b' d='M0 180L500 0 1000 180V360L500 180 0 360Z'/%3E%3C/svg%3E")
+}
+.stage[data-house="ravenclaw"].revealed .pattern-track{width:200%;height:100%;grid-template:1fr/repeat(2,1fr);animation:scrollAcross 6.2s linear infinite}
+.stage[data-house="ravenclaw"] .pattern-tile{background-image:repeating-linear-gradient(90deg,#000 0% 12.5%,#0956ff 12.5% 25%);background-size:100% 100%}
+.stage[data-house="slytherin"].revealed .pattern-track,.stage[data-house="hufflepuff"].revealed .pattern-track{width:200%;height:200%;grid-template:repeat(2,1fr)/repeat(2,1fr)}
+.stage[data-house="slytherin"] .pattern-tile,.stage[data-house="hufflepuff"] .pattern-tile{display:block;background-size:25% 50%}
+.stage[data-house="slytherin"].revealed .pattern-track{animation:scrollDiagonal 7.0s linear infinite}
+.stage[data-house="slytherin"] .pattern-tile{background-image:conic-gradient(from 90deg,#000 0deg 90deg,#00d95b 90deg 180deg,#000 180deg 270deg,#00d95b 270deg 360deg)}
+.stage[data-house="hufflepuff"].revealed .pattern-track{animation:scrollDiagonalOther 7.5s linear infinite}
+.stage[data-house="hufflepuff"] .pattern-tile{background-image:linear-gradient(135deg,#000 25%,transparent 25%),linear-gradient(225deg,#000 25%,transparent 25%),linear-gradient(45deg,#000 25%,transparent 25%),linear-gradient(315deg,#000 25%,#ffd500 25%)}
+.stage.revealed .stagecopy{isolation:isolate}
+.stage.revealed .stagecopy:before{content:"";position:absolute;width:59%;height:68%;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#0008 0%,#0005 45%,transparent 72%);z-index:-1;pointer-events:none}
+.stage.revealed h2{filter:none;text-shadow:0 4px 0 #000,0 0 12px #000c,2px 0 1px #000,-2px 0 1px #000}
+.stage.revealed .over,.stage.revealed .under{text-shadow:0 2px 4px #000,0 0 10px #000,1px 1px #000,-1px -1px #000}
+.stage[data-house="gryffindor"] .hue-edgefield{--edgePattern:repeating-linear-gradient(140deg,#000 0 18%,#ff122b 18% 38%,#000 38% 58%)}
+.stage[data-house="slytherin"] .hue-edgefield{--edgeColor:#00d95b;--edgeHot:#38ff83;--edgePattern:conic-gradient(from 90deg,#000 0deg 90deg,#00d95b 90deg 180deg,#000 180deg 270deg,#00d95b 270deg 360deg)}
+.stage[data-house="ravenclaw"] .hue-edgefield{--edgePattern:repeating-linear-gradient(90deg,#000 0 17%,#0956ff 17% 37%,#000 37% 55%)}
+.stage[data-house="hufflepuff"] .hue-edgefield{--edgePattern:repeating-conic-gradient(from 45deg,#000 0deg 90deg,#ffd500 90deg 180deg,#000 180deg 270deg,#ffd500 270deg 360deg)}
+.hue-pennant{background-image:var(--edgePattern);border-color:var(--edgeColor);box-shadow:none}
+.stage[data-house="slytherin"] .hue-pennant,.stage[data-house="hufflepuff"] .hue-pennant{background-size:46% 31%}
+.edge-pool.top{background:linear-gradient(90deg,transparent 0 8%,#000 8% 27%,var(--edgeColor) 27% 49%,var(--edgeHot) 49% 67%,#000 67% 85%,transparent 85% 100%);mask-image:linear-gradient(#000 0 24%,transparent 100%)}
+.edge-pool.bottom{background:linear-gradient(90deg,transparent 0 8%,var(--edgeHot) 8% 27%,#000 27% 49%,var(--edgeColor) 49% 67%,#000 67% 85%,transparent 85% 100%);mask-image:linear-gradient(0deg,#000 0 24%,transparent 100%)}
+.stage.revealed .edge-pool.top,.stage.revealed .edge-pool.bottom{animation:none;opacity:.43}
+@keyframes scrollUp{to{transform:translateY(-50%)}}
+@keyframes scrollAcross{to{transform:translateX(-50%)}}
+@keyframes scrollDiagonal{to{transform:translate(-50%,-50%)}}
+@keyframes scrollDiagonalOther{from{transform:translateX(-50%)}to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.stage.revealed .pattern-track{animation:none!important;transform:none!important}}
+
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="lion" viewBox="0 0 100 100"><path fill="currentColor" d="M50 7 61 15 73 14 78 26 89 35 82 48 85 62 73 71 68 85 52 90 37 82 24 87 17 72 10 61 17 48 10 35 22 26 24 15 39 17Z"/><path fill="#271c12" d="M26 38c4-15 17-19 24-19s21 4 25 19l-3 24-11 11-11 8-11-8-11-11z"/><path fill="currentColor" d="M29 39 44 42 42 48 31 46Zm42 0-15 3 2 6 11-2ZM50 47 41 59 50 64 59 59ZM35 65 43 68 50 72 57 68 65 65 61 77 50 82 39 77Z"/></symbol>
@@ -227,7 +313,7 @@
 </div></div>
 <div id="audience" class="stage" hidden></div><button class="fullscreenHint" id="fullscreen" hidden>Full screen</button><button class="sound-control" id="tvMusic" hidden>Enable music</button>
 <button class="pointer-launch" id="pointerLaunch" hidden>House controls</button>
-<div class="pointer-panel" id="pointerPanel" hidden><p>Browsing mode: point to a house and press A. The choices hide during the reveal.</p><div class="selector-row" id="pointerHouses"></div><div class="small-row"><button id="pointerReset">Reset Hat</button><button id="pointerHide">Hide controls</button></div></div><audio id="score" src="hall-score.mp3" loop preload="auto"></audio><audio id="fanfare" src="reveal.mp3" preload="auto"></audio>
+<div class="pointer-panel" id="pointerPanel" hidden><p>Browsing mode: point to a house and press A. The choices hide during the reveal.</p><div class="selector-row" id="pointerHouses"></div><div class="small-row"><button id="pointerReset">Reset Hat</button><button id="pointerHide">Hide controls</button></div></div><audio id="score" src="hall-score.mp3?v=13" loop preload="auto"></audio><audio id="fanfare" src="reveal.mp3?v=13" preload="auto"></audio>
 <script>
 const houses=[
 {id:'gryffindor',name:'Gryffindor',symbol:'lion',trait:'Courage · Bravery · Determination',color:'#a81221',deep:'#35050a',glow:'#cc2634',accent:'#ffe097',short:'Scarlet & gold'},
@@ -239,9 +325,22 @@ const params=new URLSearchParams(location.search), token=params.get('stage')||Ma
 const leanMode=params.get('lite')!=='0'&&(tvMode||params.has('lite')||/Xbox/i.test(navigator.userAgent));if(leanMode)document.body.classList.add('performance-mode');
 const sourceOrigin=location.protocol==='file:'?'*':location.origin;
 let stageWindow=null, linked=false, state={phase:'idle',house:null,name:''},timer=null,pending=null,lastSeen=0;
-let soundEnabled=false;let soundBusy=false;const score=$('#score'),fanfare=$('#fanfare');score.volume=.52;fanfare.volume=.43;function setMusicText(){for(const b of [$('#music'),$('#tvMusic')]){b.textContent=soundEnabled?'Mute music':'Enable music';b.classList.toggle('playing',soundEnabled)}}
-async function toggleMusic(){if(soundBusy)return;soundBusy=true;try{if(soundEnabled){score.pause();fanfare.pause();soundEnabled=false}else{await score.play();soundEnabled=true;fanfare.muted=true;fanfare.play().then(()=>{fanfare.pause();fanfare.currentTime=0;fanfare.muted=false}).catch(()=>{fanfare.muted=false})}}catch(e){soundEnabled=false}finally{setMusicText();soundBusy=false}}
-function accent(){if(!soundEnabled)return;try{fanfare.currentTime=0;fanfare.play().catch(()=>{})}catch(e){}}
+let soundEnabled=false,soundBusy=false,soundHouse=null,audioRun=0;const score=$('#score'),fanfare=$('#fanfare');score.volume=.56;fanfare.volume=.72;
+const hallAudio='hall-score.mp3?v=13';
+function setMusicText(){for(const b of [$('#music'),$('#tvMusic')]){b.textContent=soundEnabled?'Mute music':'Enable music';b.classList.toggle('playing',soundEnabled)}}
+function setAudio(el,src){if(el.getAttribute('src')!==src)el.setAttribute('src',src)}
+function startHall(){audioRun++;soundHouse=null;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();setAudio(score,hallAudio);score.volume=.56;if(soundEnabled)score.play().catch(()=>{})}
+async function toggleMusic(){if(soundBusy)return;soundBusy=true;try{
+ if(soundEnabled){audioRun++;fanfare.onended=null;fanfare.onerror=null;score.pause();fanfare.pause();soundEnabled=false}
+ else {await score.play();soundEnabled=true;const warm=audioRun;fanfare.muted=true;fanfare.play().then(()=>{if(audioRun===warm){fanfare.pause();fanfare.currentTime=0}fanfare.muted=false}).catch(()=>{fanfare.muted=false})}
+ }catch(e){soundEnabled=false}finally{setMusicText();soundBusy=false}}
+function accent(houseId){if(!houses.some(h=>h.id===houseId))return;
+ const run=++audioRun;soundHouse=houseId;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();score.pause();
+ setAudio(score,'theme-'+houseId+'.mp3?v=13');score.volume=.53;
+ setAudio(fanfare,'fanfare-'+houseId+'.mp3?v=13');fanfare.muted=false;fanfare.currentTime=0;fanfare.volume=.72;
+ const after=()=>{if(audioRun!==run||soundHouse!==houseId||!soundEnabled)return;score.play().catch(()=>{})};
+ fanfare.onended=after;fanfare.onerror=after;if(soundEnabled)fanfare.play().catch(after)
+}
 $('#music').onclick=toggleMusic;$('#tvMusic').onclick=toggleMusic;
 let channel;try{channel=new BroadcastChannel('sorting-ceremony-'+token)}catch(e){}
 function msg(target,kind,value){try{target?.postMessage({app:'sorting-ceremony',token,kind,value},sourceOrigin)}catch(e){}}
@@ -320,7 +419,7 @@ function epicTick(d,t){
  }
 }
 
-function stageMarkup(el){el.innerHTML='<div class="scene"></div><div class="wash"></div><div class="color-current" aria-hidden="true"></div><div class="hall-shadow" aria-hidden="true"></div><canvas class="lightfield" aria-hidden="true"></canvas><div class="magic" aria-hidden="true"></div><div class="house-seal" aria-hidden="true"></div><div class="spell-circle" aria-hidden="true"></div><canvas class="epic-fx" aria-hidden="true"></canvas><div class="particles" aria-hidden="true"></div><div class="edge"></div><div class="stagecopy"><div class="over"></div><svg class="crest" aria-hidden="true" viewBox="0 0 150 178"><path d="M75 7 141 26V104Q138 146 75 170 12 146 9 104V26Z" fill="var(--deep)" stroke="var(--accent)" stroke-width="4"/><path d="M75 17 131 34V102Q129 140 75 159 21 140 19 102V34Z" fill="var(--color)" stroke="var(--accent)" stroke-width="1.2"/><use class="animal" x="25" y="30" width="100" height="100" style="color:var(--accent)"/></svg><h2></h2><div class="under"></div></div>';
+function stageMarkup(el){el.innerHTML='<div class="scene"></div><div class="wash"></div><div class="color-current" aria-hidden="true"><div class="pattern-track"><div class="pattern-tile"></div><div class="pattern-tile"></div><div class="pattern-tile"></div><div class="pattern-tile"></div></div></div><div class="hall-shadow" aria-hidden="true"></div><canvas class="lightfield" aria-hidden="true"></canvas><div class="magic" aria-hidden="true"></div><div class="house-seal" aria-hidden="true"></div><div class="hue-edgefield" aria-hidden="true"><div class="edge-pool top"></div><div class="edge-pool bottom"></div><div class="hue-lane left"><div class="hue-pennant"></div><div class="hue-pennant"></div></div><div class="hue-lane right"><div class="hue-pennant"></div><div class="hue-pennant"></div></div></div><div class="spell-circle" aria-hidden="true"></div><canvas class="epic-fx" aria-hidden="true"></canvas><div class="particles" aria-hidden="true"></div><div class="edge"></div><div class="stagecopy"><div class="over"></div><svg class="crest" aria-hidden="true" viewBox="0 0 150 178"><path d="M75 7 141 26V104Q138 146 75 170 12 146 9 104V26Z" fill="var(--deep)" stroke="var(--accent)" stroke-width="4"/><path d="M75 17 131 34V102Q129 140 75 159 21 140 19 102V34Z" fill="var(--color)" stroke="var(--accent)" stroke-width="1.2"/><use class="animal" x="25" y="30" width="100" height="100" style="color:var(--accent)"/></svg><h2></h2><div class="under"></div></div>';
 const p=el.querySelector('.particles');for(let i=0;i<30;i++){const a=document.createElement('i');a.className='particle';a.style.cssText='--x:'+(Math.random()*100)+'%;--y:'+(Math.random()*100)+'%;--size:'+(1+Math.random()*3)+'px;--duration:'+(5+Math.random()*8)+'s;--delay:-'+(Math.random()*10)+'s';p.append(a)}for(let i=0;i<(leanMode?12:22);i++){let c=document.createElement('i');c.className='candle';const half=leanMode?6:11;let step=leanMode?6.3:3.55;let x=i<half?3+i*step:61+(i-half)*step;c.style.cssText='--x:'+x+'%;--y:'+(5+Math.random()*40)+'%;--duration:'+(3.5+Math.random()*6)+'s;--delay:-'+(Math.random()*7)+'s;--flicker:'+(1.1+Math.random()*1.4)+'s';p.append(c)}createEpic(el)}
 function render(el,s){if(!el)return;const h=houses.find(i=>i.id===s.house),reveal=s.phase==='reveal'&&h;el.classList.toggle('revealed',!!reveal);el.dataset.house=reveal?h.id:'';el.classList.toggle('thinking',s.phase==='thinking');['color','deep','glow','accent'].forEach(k=>el.style.setProperty('--'+k,reveal?h[k]:({color:'#17110c',deep:'#0c0907',glow:'#20170d',accent:'#ffe0ad'}[k])));
 epicState(el,s,h);const over=el.querySelector('.over'),heading=el.querySelector('h2'),under=el.querySelector('.under'),animal=el.querySelector('.animal');
@@ -352,8 +451,8 @@ if(stageMode){
 document.body.classList.add('on-stage');$('#audience').hidden=false;$('#fullscreen').hidden=false;stageMarkup($('#audience'));render($('#audience'),state);$('#audience').ondblclick=full;$('#fullscreen').onclick=full;
 if(tvMode){$('#tvMusic').hidden=false;}if(!tvMode){function hello(){msg(window.opener,'ready');channel?.postMessage({app:'sorting-ceremony',token,kind:'ready'});}hello();setInterval(hello,2200);}
 else {
-let t;function tvChoose(id){clearTimeout(t);render($('#audience'),{phase:'thinking',house:null,name:''});t=setTimeout(()=>{render($('#audience'),{phase:'reveal',house:id,name:'',revealId:Date.now()});accent()},3000)}
-function tvReset(){clearTimeout(t);render($('#audience'),{phase:'idle',house:null,name:''})}
+let t;function tvChoose(id){clearTimeout(t);startHall();render($('#audience'),{phase:'thinking',house:null,name:''});t=setTimeout(()=>{render($('#audience'),{phase:'reveal',house:id,name:'',revealId:Date.now()});accent(id)},3000)}
+function tvReset(){clearTimeout(t);startHall();render($('#audience'),{phase:'idle',house:null,name:''})}
 watchGamepad(tvChoose,tvReset,null);
 if(params.has('controls')){
  const panel=$('#pointerPanel'),opener=$('#pointerLaunch');opener.hidden=false;panel.hidden=false;
@@ -370,9 +469,9 @@ $('#houses').innerHTML=houses.map((h,i)=>'<button class="house" data-house="'+h.
 function updateLink(){const up=linked&&Date.now()-lastSeen<7500&&!(stageWindow?.closed);$('#connection').classList.toggle('connected',up);$('#connectionText').textContent=up?'TV stage connected':stageWindow&&!stageWindow.closed?'Connecting to TV stage…':'TV window not open';$('#launch').textContent=up?'Focus TV stage':'Open TV stage';}
 setInterval(updateLink,1000);
 $('#launch').onclick=()=>{if(stageWindow&&!stageWindow.closed){stageWindow.focus();return}const u=new URL(location.href);u.search='';u.searchParams.set('stage',token);u.hash='';stageWindow=window.open(u.href,'sorting-stage-'+token,'popup,width=1100,height=680,resizable=yes');linked=false;$('#alert').textContent=stageWindow?'':'Allow pop-ups for this page, then click Open TV stage again.';updateLink();};
-function finish(){if(!pending)return;clearTimeout(timer);state={phase:'reveal',house:pending.house,name:pending.name,revealId:Date.now()};const h=houses.find(x=>x.id===pending.house);pending=null;$('#skip').disabled=true;$('#readout').textContent='Revealed: '+h.name+(state.name?' · '+state.name:'');publish();accent();}
-function choose(id){if(!houses.some(x=>x.id===id))return;clearTimeout(timer);pending={house:id,name:$('#name').value.trim()};$('#alert').textContent='';if($('#suspense').checked){state={phase:'thinking',house:null,name:pending.name};$('#readout').textContent='Hat is deliberating…';$('#skip').disabled=false;publish();timer=setTimeout(finish,3000)}else finish();}
-function reset(){clearTimeout(timer);pending=null;state={phase:'idle',house:null,name:''};$('#name').value='';$('#skip').disabled=true;$('#readout').textContent='Ready for the next guest.';publish();}
+function finish(){if(!pending)return;clearTimeout(timer);state={phase:'reveal',house:pending.house,name:pending.name,revealId:Date.now()};const h=houses.find(x=>x.id===pending.house);pending=null;$('#skip').disabled=true;$('#readout').textContent='Revealed: '+h.name+(state.name?' · '+state.name:'');publish();accent(h.id);}
+function choose(id){if(!houses.some(x=>x.id===id))return;clearTimeout(timer);startHall();pending={house:id,name:$('#name').value.trim()};$('#alert').textContent='';if($('#suspense').checked){state={phase:'thinking',house:null,name:pending.name};$('#readout').textContent='Hat is deliberating…';$('#skip').disabled=false;publish();timer=setTimeout(finish,3000)}else finish();}
+function reset(){clearTimeout(timer);startHall();pending=null;state={phase:'idle',house:null,name:''};$('#name').value='';$('#skip').disabled=true;$('#readout').textContent='Ready for the next guest.';publish();}
 $('#houses').addEventListener('click',e=>{const b=e.target.closest('button[data-house]');if(b)choose(b.dataset.house)});$('#reset').onclick=reset;$('#skip').onclick=finish;watchGamepad(choose,reset,$('#padStatus'));
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(e.key==='Escape'){reset();return;}if(e.target.matches('input,textarea,select'))return;const padKeys={a:'slytherin',b:'gryffindor',x:'ravenclaw',y:'hufflepuff'};if(padKeys[e.key.toLowerCase()]){e.preventDefault();choose(padKeys[e.key.toLowerCase()]);return;}const idx=Number(e.key)-1;if(idx>=0&&idx<4&&e.key.length===1){e.preventDefault();choose(houses[idx].id)}});
 }
