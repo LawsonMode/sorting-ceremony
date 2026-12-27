@@ -1,21 +1,21 @@
 # The Sorting Ceremony
 Fan-made, unofficial manual four-house sorting show. No account data, no questions, no random selection, no analytics or server. Enter a first name only if desired; it stays in your local browser session.
 
-## Current release: v16 — Live now
+## Current release: v17 — Live now
 
-**[Launch v16 on Xbox / TV](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=16)** · **[Launch v16 on laptop](https://lawsonmode.github.io/sorting-ceremony/?v=16)**
+**[Launch v17 on Xbox / TV](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=17)** · **[Launch v17 on laptop](https://lawsonmode.github.io/sorting-ceremony/?v=17)**
 
-New in v16: original engraved heraldic house shields (gold rampant lion, silver serpent, bronze eagle, and striped badger). The hall is mostly quiet, with widely spaced rafter creaks, distant footfalls, and one soft hollow whoosh per minute. Giant house-color patterns and trumpet fanfares retained.
+New in v17: an original raspy, Scottish-accented synthetic announcer speaks each house name, followed by its trumpet fanfare. The engraved house shields now preload, and the restrained rafter sounds and giant color blocks remain.
 
 ## Launch the live ceremony
 
-- **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=16)** — use the Xbox face buttons directly.
-- **[Laptop host console](https://lawsonmode.github.io/sorting-ceremony/?v=16)** — choose houses privately and open the linked TV stage on a second screen.
+- **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=17)** — use the Xbox face buttons directly.
+- **[Laptop host console](https://lawsonmode.github.io/sorting-ceremony/?v=17)** — choose houses privately and open the linked TV stage on a second screen.
 
 Both are public and require no sign-in.
 
 - [Xbox controller test](https://lawsonmode.github.io/sorting-ceremony/controller-test.html) — see locally whether Edge passes gamepad buttons.
-- [Xbox browsing controls fallback](https://lawsonmode.github.io/sorting-ceremony/?tv=1&controls=1&v=16) — point at a house and press A; controls hide during the show.
+- [Xbox browsing controls fallback](https://lawsonmode.github.io/sorting-ceremony/?tv=1&controls=1&v=17) — point at a house and press A; controls hide during the show.
 
 The TV route now defaults to an optimized rendering profile: oversized continuously scrolling panels, a stationary central crest and name, no confetti or rotating glimmer. Game controls mode is still required for direct face buttons.
 
@@ -29,4 +29,4 @@ The TV stage intentionally fills the edges with house colors so a Hue HDMI Sync 
 
 Artwork generated for this fan experience; unbranded custom animal shields. No official logos or soundtracks.
 
-Sound: click Enable sound once to unlock browser audio (RB toggle may work after browser interaction). The idle hall has subtle nonmusical ambient sound, and each house reveal plays a unique original trumpet/brass fanfare. No background music or film music. Resetting returns to the quiet hall ambience. The linked stage uses the host's audio output, so select the TV/HDMI audio output on the laptop; direct TV mode plays its own music.
+Sound: click Enable sound once to unlock browser audio (RB toggle may work after browser interaction). The idle hall has subtle nonmusical ambient sound, and each house reveal speaks the house name in an original synthetic voice, then plays a unique original trumpet/brass fanfare. No background music or film music. Resetting returns to the quiet hall ambience. The linked stage uses the host's audio output, so select the TV/HDMI audio output on the laptop; direct TV mode plays its own music.
