@@ -1,6 +1,12 @@
 # The Sorting Ceremony
 Fan-made, unofficial manual four-house sorting show. No account data, no questions, no random selection, no analytics or server. Enter a first name only if desired; it stays in your local browser session.
 
+## Current release: v13 — Live now
+
+**[Launch v13 on Xbox / TV](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=13)** · **[Launch v13 on laptop](https://lawsonmode.github.io/sorting-ceremony/?v=13)**
+
+New in v13: continuous scrolling black-and-house-color patterns, perspective banners, original trumpet fanfares, and four distinct orchestral house themes. The TV mode is optimized for Xbox and Hue Sync.
+
 ## Launch the live ceremony
 
 - **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=13)** — use the Xbox face buttons directly.
