@@ -1,11 +1,11 @@
 # The Sorting Ceremony
 Fan-made, unofficial manual four-house sorting show. No account data, no questions, no random selection, no analytics or server. Enter a first name only if desired; it stays in your local browser session.
 
-## Current release: v13 — Live now
+## Current release: v14 — Live now
 
-**[Launch v13 on Xbox / TV](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=13)** · **[Launch v13 on laptop](https://lawsonmode.github.io/sorting-ceremony/?v=13)**
+**[Launch v14 on Xbox / TV](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=13)** · **[Launch v14 on laptop](https://lawsonmode.github.io/sorting-ceremony/?v=13)**
 
-New in v13: continuous scrolling black-and-house-color patterns, perspective banners, original trumpet fanfares, and four distinct orchestral house themes. The TV mode is optimized for Xbox and Hue Sync.
+New in v14: simplified giant, stark black-and-house-color scrolling patterns, no sustained confetti or additional animated banners, and original brass-only trumpet fanfares over subtle echoing hall ambience. No background music. Optimized for Xbox and Hue Sync.
 
 ## Launch the live ceremony
 
@@ -17,7 +17,7 @@ Both are public and require no sign-in.
 - [Xbox controller test](https://lawsonmode.github.io/sorting-ceremony/controller-test.html) — see locally whether Edge passes gamepad buttons.
 - [Xbox browsing controls fallback](https://lawsonmode.github.io/sorting-ceremony/?tv=1&controls=1&v=13) — point at a house and press A; controls hide during the show.
 
-The TV route now defaults to an optimized rendering profile: continuous high-contrast scrolling panels and perspective pennants, fewer confetti particles, a smaller effects canvas, and no rotating glimmer. Game controls mode is still required for direct face buttons.
+The TV route now defaults to an optimized rendering profile: oversized continuously scrolling panels, a stationary central crest and name, no confetti or rotating glimmer. Game controls mode is still required for direct face buttons.
 
 ## Laptop + extended display
 Open the main page, connect your display, select Win+P > Extend, click Open TV stage and move that popup to the TV. F11 or double-click gives fullscreen. Use host buttons or 1–4. Toggle suspense to skip the 3-second pause.
@@ -29,4 +29,4 @@ The TV stage intentionally fills the edges with house colors so a Hue HDMI Sync 
 
 Artwork generated for this fan experience; unbranded custom animal shields. No official logos or soundtracks.
 
-Music: click Enable music once to unlock browser audio (RB toggle may work after browser interaction). Original 65-second orchestral fantasy score, separate trumpet-led fanfares for the four houses, and a different looping orchestral theme after each reveal. No film music. Resetting returns to the Great Hall score. The linked stage uses the host's audio output, so select the TV/HDMI audio output on the laptop; direct TV mode plays its own music.
+Sound: click Enable sound once to unlock browser audio (RB toggle may work after browser interaction). The idle hall has subtle nonmusical ambient sound, and each house reveal plays a unique original trumpet/brass fanfare. No background music or film music. Resetting returns to the quiet hall ambience. The linked stage uses the host's audio output, so select the TV/HDMI audio output on the laptop; direct TV mode plays its own music.

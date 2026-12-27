@@ -292,6 +292,25 @@
 @keyframes scrollDiagonalOther{from{transform:translateX(-50%)}to{transform:translateY(-50%)}}
 @media(prefers-reduced-motion:reduce){.stage.revealed .pattern-track{animation:none!important;transform:none!important}}
 
+
+/* v14: let the television's edges drive Hue. One massive pattern, no
+   foreground confetti, spinning seals, glowing border, or extra banners. */
+.stage.revealed .scene,.stage.revealed .wash,.stage.revealed .edge,
+.stage.revealed .hue-edgefield,.stage.revealed .house-seal,
+.stage.revealed .magic,.stage.revealed .particles,.stage.revealed .epic-fx,
+.stage.revealed .hall-shadow,.stage.revealed .lightfield,.stage.revealed .spell-circle{display:none!important}
+.stage[data-house="gryffindor"] .pattern-tile{background-size:100% 100%}
+.stage[data-house="ravenclaw"] .pattern-tile{background-image:repeating-linear-gradient(90deg,#000 0% 25%,#0956ff 25% 50%);background-size:100% 100%}
+.stage[data-house="slytherin"] .pattern-tile{background-size:100% 100%}
+.stage[data-house="hufflepuff"] .pattern-tile{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0 0h1000v600H0z'/%3E%3Cpath fill='%23ffd500' d='M500 0 1000 300 500 600 0 300Z'/%3E%3C/svg%3E");background-size:50% 100%}
+.stage[data-house="hufflepuff"].revealed .pattern-track{width:200%;height:100%;grid-template:1fr/repeat(2,1fr);animation:scrollAcross 8s linear infinite}
+.stage[data-house="hufflepuff"] .pattern-tile:nth-child(n+3){display:none}
+.stage.revealed .stagecopy:before{width:62%;height:78%;border-radius:0;background:#000;clip-path:polygon(8% 0,92% 0,100% 10%,100% 90%,92% 100%,8% 100%,0 90%,0 10%)}
+.stage.revealed .crest,.performance-mode .stage.revealed .crest{animation:none;filter:none}
+.stage.revealed h2,.stage.revealed .under,.performance-mode .stage.revealed h2,.performance-mode .stage.revealed .under{animation:none;filter:none}
+.stage.revealed .pattern-track{animation-duration:7s}
+@media(prefers-reduced-motion:reduce){.stage.revealed .pattern-track{animation:none!important;transform:none!important}}
+
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="lion" viewBox="0 0 100 100"><path fill="currentColor" d="M50 7 61 15 73 14 78 26 89 35 82 48 85 62 73 71 68 85 52 90 37 82 24 87 17 72 10 61 17 48 10 35 22 26 24 15 39 17Z"/><path fill="#271c12" d="M26 38c4-15 17-19 24-19s21 4 25 19l-3 24-11 11-11 8-11-8-11-11z"/><path fill="currentColor" d="M29 39 44 42 42 48 31 46Zm42 0-15 3 2 6 11-2ZM50 47 41 59 50 64 59 59ZM35 65 43 68 50 72 57 68 65 65 61 77 50 82 39 77Z"/></symbol>
@@ -300,20 +319,20 @@
 <symbol id="badger" viewBox="0 0 100 100"><path fill="currentColor" d="M19 36 14 23 19 12 32 11 39 24Q50 20 61 24L68 11 81 12 86 23 81 36 85 56 71 78 50 92 29 78 15 56Z"/><path fill="#211b13" d="M23 29 34 26 47 66 33 75 20 53ZM77 29 66 26 53 66 67 75 80 53Z"/><path fill="#211b13" d="m44 73 6 4 6-4-1 9-5 5-5-5Z"/><circle cx="33" cy="47" r="3" fill="currentColor"/><circle cx="67" cy="47" r="3" fill="currentColor"/></symbol>
 </svg>
 <div class="host" id="host">
-<header class="mast"><div><p class="kicker">Hogwarts · Host only</p><h1>The Sorting Ceremony</h1><p class="sub">You decide. The Hat makes the announcement. <a href="?tv=1" id="tvModeLink">Controller-only TV mode</a></p></div><div><button id="launch" class="btn primary">Open TV stage</button><p class="status" id="connection"><span class="dot"></span><span id="connectionText">TV window not open</span></p></div></header>
+<header class="mast"><div><p class="kicker">Hogwarts · Host only</p><h1>The Sorting Ceremony</h1><p class="sub">You decide. The Hat makes the announcement. <a href="?tv=1&v=14" id="tvModeLink">Controller-only TV mode</a></p></div><div><button id="launch" class="btn primary">Open TV stage</button><p class="status" id="connection"><span class="dot"></span><span id="connectionText">TV window not open</span></p></div></header>
 <div class="layout">
 <section class="panel"><h2>Select a house</h2><p class="sub">Only this laptop shows the choice. Each button starts the reveal.</p><label class="label" for="name">Guest name (optional)</label><input type="text" id="name" maxlength="55" autocomplete="off" placeholder="Who is being sorted?">
 <div class="houses" id="houses"></div>
 <label class="check"><input id="suspense" type="checkbox" checked> Dramatic 3-second pause</label>
-<div class="tools"><button class="btn" id="music">Enable music</button><button class="btn" id="reset">Reset to the Hat</button><button class="btn" id="skip" disabled>Reveal now</button></div>
+<div class="tools"><button class="btn" id="music">Enable sound</button><button class="btn" id="reset">Reset to the Hat</button><button class="btn" id="skip" disabled>Reveal now</button></div>
 <p class="readout" aria-live="polite" id="readout">Ready for the first guest.</p><p class="alert" id="alert" role="alert"></p>
-<p class="gamepad-note"><span class="pad a">A</span> Slytherin · <span class="pad b">B</span> Gryffindor · <span class="pad x">X</span> Ravenclaw · <span class="pad y">Y</span> Hufflepuff<br>LB = reset · RB = music &nbsp; <span id="padStatus">Gamepad ready when connected</span></p><p class="key"><kbd>1</kbd> Gryffindor &nbsp; <kbd>2</kbd> Slytherin &nbsp; <kbd>3</kbd> Ravenclaw &nbsp; <kbd>4</kbd> Hufflepuff &nbsp; <kbd>Esc</kbd> Reset</p></section>
+<p class="gamepad-note"><span class="pad a">A</span> Slytherin · <span class="pad b">B</span> Gryffindor · <span class="pad x">X</span> Ravenclaw · <span class="pad y">Y</span> Hufflepuff<br>LB = reset · RB = sound &nbsp; <span id="padStatus">Gamepad ready when connected</span></p><p class="key"><kbd>1</kbd> Gryffindor &nbsp; <kbd>2</kbd> Slytherin &nbsp; <kbd>3</kbd> Ravenclaw &nbsp; <kbd>4</kbd> Hufflepuff &nbsp; <kbd>Esc</kbd> Reset</p></section>
 <section class="panel"><h2>Audience preview</h2><p class="sub">This is what everyone sees. No host controls appear on the TV.</p><div class="previewwrap"><div class="stage" id="preview"></div></div>
-<div class="setup"><strong>1.</strong> Connect laptop → Hue Sync Box → TV (or a supported extended wireless display).<br><strong>2.</strong> Press <strong>Win + P</strong> and select <strong>Extend</strong>.<br><strong>3.</strong> Open TV stage; drag the new window to your TV (or use Win + Shift + Left/Right). On the TV, press <strong>F11</strong> or double-click the scene for full screen.<br><strong>4.</strong> Start the Hue sync in Video or Game mode and try all four houses. For steady colors, choose lower intensity. House-colored confetti and broad color waves continue until Reset or your next choice. Click Enable music once (browser audio permission).</div></section>
+<div class="setup"><strong>1.</strong> Connect laptop → Hue Sync Box → TV (or a supported extended wireless display).<br><strong>2.</strong> Press <strong>Win + P</strong> and select <strong>Extend</strong>.<br><strong>3.</strong> Open TV stage; drag the new window to your TV (or use Win + Shift + Left/Right). On the TV, press <strong>F11</strong> or double-click the scene for full screen.<br><strong>4.</strong> Start the Hue sync in Video or Game mode and try all four houses. For steady colors, choose lower intensity. Large black-and-house-color panels scroll until Reset or your next choice. Click Enable sound once for subtle hall ambience and trumpet fanfares (browser audio permission).</div></section>
 </div></div>
-<div id="audience" class="stage" hidden></div><button class="fullscreenHint" id="fullscreen" hidden>Full screen</button><button class="sound-control" id="tvMusic" hidden>Enable music</button>
+<div id="audience" class="stage" hidden></div><button class="fullscreenHint" id="fullscreen" hidden>Full screen</button><button class="sound-control" id="tvMusic" hidden>Enable sound</button>
 <button class="pointer-launch" id="pointerLaunch" hidden>House controls</button>
-<div class="pointer-panel" id="pointerPanel" hidden><p>Browsing mode: point to a house and press A. The choices hide during the reveal.</p><div class="selector-row" id="pointerHouses"></div><div class="small-row"><button id="pointerReset">Reset Hat</button><button id="pointerHide">Hide controls</button></div></div><audio id="score" src="hall-score.mp3?v=13" loop preload="auto"></audio><audio id="fanfare" src="reveal.mp3?v=13" preload="auto"></audio>
+<div class="pointer-panel" id="pointerPanel" hidden><p>Browsing mode: point to a house and press A. The choices hide during the reveal.</p><div class="selector-row" id="pointerHouses"></div><div class="small-row"><button id="pointerReset">Reset Hat</button><button id="pointerHide">Hide controls</button></div></div><audio id="score" src="hall-ambience.mp3?v=14" loop preload="auto"></audio><audio id="fanfare" src="fanfare-gryffindor.mp3?v=14" preload="auto"></audio>
 <script>
 const houses=[
 {id:'gryffindor',name:'Gryffindor',symbol:'lion',trait:'Courage · Bravery · Determination',color:'#a81221',deep:'#35050a',glow:'#cc2634',accent:'#ffe097',short:'Scarlet & gold'},
@@ -325,19 +344,19 @@ const params=new URLSearchParams(location.search), token=params.get('stage')||Ma
 const leanMode=params.get('lite')!=='0'&&(tvMode||params.has('lite')||/Xbox/i.test(navigator.userAgent));if(leanMode)document.body.classList.add('performance-mode');
 const sourceOrigin=location.protocol==='file:'?'*':location.origin;
 let stageWindow=null, linked=false, state={phase:'idle',house:null,name:''},timer=null,pending=null,lastSeen=0;
-let soundEnabled=false,soundBusy=false,soundHouse=null,audioRun=0;const score=$('#score'),fanfare=$('#fanfare');score.volume=.56;fanfare.volume=.72;
-const hallAudio='hall-score.mp3?v=13';
-function setMusicText(){for(const b of [$('#music'),$('#tvMusic')]){b.textContent=soundEnabled?'Mute music':'Enable music';b.classList.toggle('playing',soundEnabled)}}
+let soundEnabled=false,soundBusy=false,soundHouse=null,audioRun=0;const score=$('#score'),fanfare=$('#fanfare');score.volume=.32;fanfare.volume=.95;
+const hallAudio='hall-ambience.mp3?v=14';
+function setMusicText(){for(const b of [$('#music'),$('#tvMusic')]){b.textContent=soundEnabled?'Mute sound':'Enable sound';b.classList.toggle('playing',soundEnabled)}}
 function setAudio(el,src){if(el.getAttribute('src')!==src)el.setAttribute('src',src)}
-function startHall(){audioRun++;soundHouse=null;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();setAudio(score,hallAudio);score.volume=.56;if(soundEnabled)score.play().catch(()=>{})}
+function startHall(){audioRun++;soundHouse=null;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();setAudio(score,hallAudio);score.volume=.32;if(soundEnabled)score.play().catch(()=>{})}
 async function toggleMusic(){if(soundBusy)return;soundBusy=true;try{
  if(soundEnabled){audioRun++;fanfare.onended=null;fanfare.onerror=null;score.pause();fanfare.pause();soundEnabled=false}
  else {await score.play();soundEnabled=true;const warm=audioRun;fanfare.muted=true;fanfare.play().then(()=>{if(audioRun===warm){fanfare.pause();fanfare.currentTime=0}fanfare.muted=false}).catch(()=>{fanfare.muted=false})}
  }catch(e){soundEnabled=false}finally{setMusicText();soundBusy=false}}
 function accent(houseId){if(!houses.some(h=>h.id===houseId))return;
  const run=++audioRun;soundHouse=houseId;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();score.pause();
- setAudio(score,'theme-'+houseId+'.mp3?v=13');score.volume=.53;
- setAudio(fanfare,'fanfare-'+houseId+'.mp3?v=13');fanfare.muted=false;fanfare.currentTime=0;fanfare.volume=.72;
+ setAudio(score,hallAudio);score.volume=.32;
+ setAudio(fanfare,'fanfare-'+houseId+'.mp3?v=14');fanfare.muted=false;fanfare.currentTime=0;fanfare.volume=.95;
  const after=()=>{if(audioRun!==run||soundHouse!==houseId||!soundEnabled)return;score.play().catch(()=>{})};
  fanfare.onended=after;fanfare.onerror=after;if(soundEnabled)fanfare.play().catch(after)
 }
@@ -370,17 +389,14 @@ function epicState(el,s,h){
  const d=epicStages.get(el);if(!d)return;
  const key=s.phase+'|'+(s.house||'')+'|'+(s.revealId||'');
  if(key===d.key)return;d.key=key;d.phase=s.phase;d.house=h||null;d.stamp=performance.now();d.celebration=[];d.sparks=[];
- if(s.phase==='reveal'&&h&&!reducedMotion.matches&&d.w){
-  for(let j=0;j<(leanMode?68:118);j++)d.celebration.push(confetto(d,true));
-  for(let j=0;j<(leanMode?16:34);j++)d.celebration.push(confetto(d,false));
- }
+
  if(s.phase==='thinking'&&!reducedMotion.matches)for(let j=0;j<(leanMode?15:36);j++)d.sparks.push(sparkle(d,true));
 }
 function epoxyStar(ctx,x,y,r){ctx.beginPath();ctx.moveTo(x,y-r*2.6);ctx.quadraticCurveTo(x+r*.8,y-r*.45,x+r*2.6,y);ctx.quadraticCurveTo(x+r*.7,y+r*.5,x,y+r*2.6);ctx.quadraticCurveTo(x-r*.6,y+r*.5,x-r*2.6,y);ctx.quadraticCurveTo(x-r*.7,y-r*.5,x,y-r*2.6);ctx.fill()}
 function epicTick(d,t){
  requestAnimationFrame(next=>epicTick(d,next));if(!d.w||!d.h||document.hidden)return;
  if(t-d.lastDraw<(leanMode?41:32))return;const dt=d.last?Math.min(.075,(t-d.last)/1000):.032;d.last=t;d.lastDraw=t;
- const {ctx,lctx,w,h}=d;const tm=t/1000;ctx.clearRect(0,0,w,h);lctx.clearRect(0,0,w,h);if(reducedMotion.matches)return;
+ const {ctx,lctx,w,h}=d;const tm=t/1000;ctx.clearRect(0,0,w,h);lctx.clearRect(0,0,w,h);if(reducedMotion.matches||d.phase==='reveal')return;
  if(d.phase!=='reveal'&&!leanMode){
   for(const lamp of d.lamps){
    let x=lamp.x*w+Math.sin(tm*.9+lamp.phase)*w*.004,y=lamp.y*h+Math.cos(tm*.8+lamp.phase)*h*.002;
