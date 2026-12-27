@@ -1,0 +1,14 @@
+# The Sorting Ceremony
+Fan-made, unofficial manual four-house sorting show. No account data, no questions, no random selection, no analytics or server. Enter a first name only if desired; it stays in your local browser session.
+
+## Laptop + extended display
+Open the main page, connect your display, select Win+P > Extend, click Open TV stage and move that popup to the TV. F11 or double-click gives fullscreen. Use host buttons or 1–4. Toggle suspense to skip the 3-second pause.
+
+## Xbox controller-only
+Open the same URL with `?tv=1` in a browser that supports the Gamepad API. A = Slytherin, B = Gryffindor, X = Ravenclaw, Y = Hufflepuff; LB resets. Keyboard A/B/X/Y or 1–4 and Esc/R also work. Connect controller to laptop, or use Xbox Edge if its current browser exposes the controller to the page. A real console test is required; HDMI is fallback.
+
+The TV stage intentionally fills the edges with house colors so a Hue HDMI Sync Box can sample them. Enable a Hue Entertainment Area and start Video or Game sync. No Hue API keys or direct light control.
+
+Artwork generated for this fan experience; unbranded custom animal shields. No official logos or soundtracks.
+
+Music: click Enable music once to unlock browser audio (RB toggle may work after browser interaction). Original synthesized fantasy chamber music, 52-second loop, with a short reveal flourish. No film music. The linked stage uses the host's audio output, so select the TV/HDMI audio output on the laptop; direct TV mode plays its own music.
