@@ -29,6 +29,133 @@
 @keyframes housePulse{from{filter:brightness(.91)}to{filter:brightness(1.13)}}@keyframes crestGlow{from{filter:drop-shadow(0 5px 20px #0009)}to{filter:drop-shadow(0 5px 28px var(--accent))}}
 @keyframes candleFloat{from{transform:translateY(-6px) rotate(-2deg)}to{transform:translateY(12px) rotate(2deg)}}@keyframes flame{from{opacity:.76;scale:.88 1}to{opacity:1;scale:1.08 1.15}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Level 11: cinematic, broad color changes made for HDMI light sampling. */
+.stage{--cinema:#ffdca0;--lightglow:#ffc36f}
+.stage .scene{animation:hallBreathe 19s ease-in-out infinite alternate;filter:brightness(1.02) saturate(1.09)}
+.stage.thinking .scene{animation:hatApproach 3s cubic-bezier(.22,.56,.38,1) both;filter:brightness(.78) saturate(1.22)}
+.stage.revealed .scene{opacity:.47;filter:grayscale(.8) brightness(.9)}
+.stage.revealed .wash{opacity:.91;background:radial-gradient(ellipse at 50% 47%,var(--deep) 0%,var(--color) 37%,var(--glow) 80%,var(--color) 100%);animation:fullColorWash 6s ease-in-out infinite alternate}
+.stage.revealed .edge{border-color:var(--accent);box-shadow:inset 0 0 55px color-mix(in srgb,var(--accent),transparent 82%),0 0 10px color-mix(in srgb,var(--accent),transparent 52%)}
+.hall-shadow,.lightfield,.epic-fx,.color-current,.house-seal,.spell-circle{position:absolute;inset:0;pointer-events:none}
+.hall-shadow{z-index:-2;background:linear-gradient(105deg,transparent 6%,#03030655 16%,transparent 34%,#03030366 49%,transparent 63%,#01010277 81%,transparent 96%);filter:blur(16px);animation:shadowWalk 13s ease-in-out infinite alternate;mix-blend-mode:multiply}
+.lightfield{z-index:-1;width:100%;height:100%;opacity:1;mix-blend-mode:screen}
+.stage.revealed .hall-shadow,.stage.revealed .lightfield{opacity:0;transition:opacity 1.2s}
+.epic-fx{z-index:2;width:100%;height:100%;pointer-events:none}
+.stagecopy{z-index:3}
+.color-current{z-index:-2;opacity:0;background:radial-gradient(ellipse at 8% 40%,var(--color) 0,transparent 63%),radial-gradient(ellipse at 92% 65%,var(--glow) 0,transparent 58%),radial-gradient(ellipse at 82% 9%,color-mix(in srgb,var(--accent),transparent 34%) 0,transparent 40%);transform:scale(1.15);animation:colorCurrent 8s ease-in-out infinite alternate;transition:opacity 1.2s}
+.stage.revealed .color-current{opacity:.6;mix-blend-mode:screen}
+.house-seal{z-index:-1;inset:50% auto auto 50%;width:67cqh;height:67cqh;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--accent);opacity:0;transition:opacity 1.2s;box-shadow:0 0 18px color-mix(in srgb,var(--accent),transparent 70%),inset 0 0 18px color-mix(in srgb,var(--accent),transparent 80%)}
+.house-seal:before,.house-seal:after{content:"";position:absolute;inset:4%;border-radius:50%;border:1px dashed var(--accent);opacity:.56}
+.house-seal:after{inset:9%;border:1px solid var(--accent);background:repeating-conic-gradient(from 12deg,transparent 0deg 12deg,color-mix(in srgb,var(--accent),transparent 78%) 12deg 12.6deg,transparent 12.6deg 30deg);mask:radial-gradient(transparent 66%,#000 67%)}
+.stage.revealed .house-seal{opacity:.38;animation:sealTurn 28s linear infinite}
+.spell-circle{inset:58% auto auto 50%;width:47cqh;height:47cqh;border:2px solid #ffdc9999;box-shadow:0 0 18px #e5ab5f88,inset 0 0 25px #edb96d50;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.3);z-index:1}
+.spell-circle:before,.spell-circle:after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed #ffd9a4;box-shadow:0 0 14px #ffa91f77}
+.spell-circle:after{inset:17%;border:1px solid #ffe2a8;transform:rotate(45deg);background:repeating-conic-gradient(transparent 0deg 21deg,#ffe0a44c 21deg 22deg,transparent 22deg 45deg);mask:radial-gradient(transparent 66%,#000 67%)}
+.stage.thinking .spell-circle{animation:spellSummon 3s ease-out both}
+.stage.thinking .magic::before{opacity:.85}
+.stage.revealed .crest{width:min(31cqh,22cqw);height:min(34cqh,24cqw);animation:epicCrest 1.25s cubic-bezier(.12,.72,.18,1) both,crestGlow 5s 1.25s ease-in-out infinite alternate;filter:drop-shadow(0 0 26px var(--accent))}
+.stage.revealed h2{animation:epicTitle 1.45s .08s both;font-size:clamp(23px,8.3cqw,150px);letter-spacing:-.035em}
+.stage.revealed .under{animation:epicTitle 1.4s .2s both;font-weight:600}
+.stage .candle{height:3.6cqh;width:.55cqh;opacity:.96;animation:candleFloat var(--duration) var(--delay) ease-in-out infinite alternate;box-shadow:0 0 8px #e5af6f44}
+.stage .candle:before{width:.83cqh;height:1.38cqh;top:-1cqh;background:radial-gradient(ellipse at 50% 68%,#ffffe8 10%,#ffe4a1 38%,#fdb04f 69%,#e4790010 88%);box-shadow:0 0 21px 8px #ffc36855;animation:flameAlive var(--flicker) var(--delay) ease-in-out infinite alternate}
+.stage .candle:after{content:"";position:absolute;inset:-3.6cqh -3cqh 1cqh;border-radius:50%;background:radial-gradient(#fbca7244,transparent 70%);animation:flameAlive calc(var(--flicker)*2) var(--delay) ease-in-out infinite alternate}
+.stage.revealed .candle{opacity:0;transition:opacity 1s}
+@keyframes hallBreathe{from{transform:scale(1.025) translate(-.3%,.2%)}to{transform:scale(1.075) translate(.65%,-.45%)}}
+@keyframes hatApproach{0%{transform:scale(1.03)}100%{transform:scale(1.135) translate(0,-1.15%)}}
+@keyframes shadowWalk{0%{transform:translateX(-4%) skewX(-2deg);opacity:.46}100%{transform:translateX(4%) skewX(2deg);opacity:.81}}
+@keyframes fullColorWash{0%{filter:brightness(.90) saturate(1.05);transform:scale(1.035)}100%{filter:brightness(1.16) saturate(1.25);transform:scale(1.13)}}
+@keyframes colorCurrent{0%{transform:translate(-6%,-2%) rotate(-7deg) scale(1.25)}100%{transform:translate(5%,2%) rotate(7deg) scale(1.18)}}
+@keyframes sealTurn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spellSummon{0%{opacity:0;transform:translate(-50%,-50%) scale(.22) rotate(-50deg)}20%{opacity:1}80%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.74) rotate(85deg)}}
+@keyframes epicCrest{0%{opacity:0;transform:translateY(30px) scale(.45) rotate(-8deg)}68%{opacity:1;transform:translateY(-5px) scale(1.07) rotate(1deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes epicTitle{0%{opacity:0;transform:translateY(18px) scale(.88);filter:blur(6px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes flameAlive{0%{transform:translateX(-50%) rotate(-4deg) scale(.85,.93);opacity:.84}45%{transform:translateX(-50%) rotate(3deg) scale(1.12,1.16);opacity:1}100%{transform:translateX(-50%) rotate(-2deg) scale(.92,1.06);opacity:.91}}
+@media(prefers-reduced-motion:reduce){.stage .scene,.stage.thinking .scene,.stage.revealed .wash,.stage.revealed .crest,.stage.revealed h2,.stage.revealed .under,.stage.revealed .house-seal,.stage.thinking .spell-circle{animation:none!important;transform:none!important}.hall-shadow,.color-current,.epic-fx,.spell-circle{display:none}.house-seal{display:none}}
+
+
+/* Strong, simultaneous light and dark zones for the room's Hue Entertainment layout.
+   Bright fields flow across the screen slowly; no rapid full-field flashes. */
+.stage.revealed .wash{background:radial-gradient(ellipse at 50% 51%,var(--deep) 4%,var(--deep) 19%,var(--color) 54%,var(--glow) 88%,var(--color) 100%);opacity:.97;animation:fullColorWash 6.5s ease-in-out infinite alternate}
+.stage.revealed .color-current{opacity:.92;mix-blend-mode:normal;transform:none;
+ background:
+ radial-gradient(ellipse at 50% 50%,var(--deep) 5%,color-mix(in srgb,var(--deep),transparent 14%) 25%,transparent 64%),
+ linear-gradient(112deg,var(--deep) 0%,var(--deep) 10%,var(--color) 19%,var(--glow) 29%,var(--color) 38%,var(--deep) 46%,var(--deep) 53%,var(--color) 63%,var(--glow) 73%,color-mix(in srgb,var(--accent),var(--color) 48%) 80%,var(--color) 88%,var(--deep) 100%);
+ background-size:100% 100%,172% 125%;background-position:center,0% 50%;animation:hueTraverse 8s ease-in-out infinite alternate}
+.stage.revealed .color-current::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--deep) 0%,transparent 23%,transparent 77%,color-mix(in srgb,var(--deep),transparent 18%) 100%);opacity:.5;animation:shadowDepth 7s ease-in-out infinite alternate}
+.stage.revealed .magic::before{opacity:.21}
+@keyframes hueTraverse{from{background-position:center,0% 48%}to{background-position:center,100% 52%}}
+@keyframes shadowDepth{from{opacity:.36}to{opacity:.64}}
+@media(prefers-reduced-motion:reduce){.stage.revealed .color-current{animation:none!important;background-position:center,42% 50%}.stage.revealed .color-current::after{animation:none!important}}
+
+
+/* Every house has its own moving lighting geometry; all retain broad zones instead of rapid flashes. */
+.stage.revealed .color-current{
+ --centerShade:radial-gradient(ellipse at 50% 52%,var(--deep) 0%,color-mix(in srgb,var(--deep),transparent 14%) 23%,transparent 63%);
+ --stripe:var(--deep) 0%,var(--deep) 9%,var(--color) 14%,var(--glow) 22%,color-mix(in srgb,var(--accent),var(--glow) 64%) 25%,var(--glow) 28%,var(--color) 35%,var(--deep) 42%,var(--deep) 46%;
+}
+.stage[data-house="gryffindor"].revealed .color-current{
+ background-image:var(--centerShade),repeating-linear-gradient(135deg,var(--stripe)),repeating-linear-gradient(225deg,var(--stripe));
+ background-size:100% 100%,50.15% 150%,50.15% 150%;background-repeat:no-repeat;
+ animation:braveryChevron 6.5s ease-in-out infinite alternate
+}
+.stage[data-house="slytherin"].revealed .color-current{
+ background-image:var(--centerShade),repeating-linear-gradient(45deg,var(--stripe)),repeating-linear-gradient(315deg,var(--stripe));
+ background-size:100% 100%,50.15% 150%,50.15% 150%;background-repeat:no-repeat;
+ animation:ambitionChevron 8.5s ease-in-out infinite alternate
+}
+.stage[data-house="ravenclaw"].revealed .color-current{
+ background-image:var(--centerShade),repeating-linear-gradient(90deg,var(--deep) 0%,var(--deep) 6%,var(--color) 10%,var(--glow) 16%,color-mix(in srgb,var(--accent),var(--glow) 35%) 18%,var(--glow) 20%,var(--color) 23%,var(--deep) 27%);
+ background-size:100% 100%,144% 100%;background-repeat:no-repeat;animation:wisdomColumns 9.5s ease-in-out infinite alternate
+}
+.stage[data-house="hufflepuff"].revealed .color-current{
+ background-image:var(--centerShade),
+ repeating-linear-gradient(45deg,transparent 0%,transparent 24%,#211808 25%,#372502 32%,transparent 33%,transparent 50%),
+ repeating-linear-gradient(135deg,var(--deep) 0%,var(--deep) 8%,#9b5704 9%,var(--color) 13%,var(--glow) 22%,var(--color) 29%,#9f6106 34%,var(--deep) 37%,var(--deep) 43%);
+ background-size:100% 100%,160% 160%,160% 160%;background-repeat:no-repeat;animation:loyaltyDiamond 11s ease-in-out infinite alternate
+}
+@keyframes braveryChevron{from{background-position:center,left 0%,right 0%}to{background-position:center,left 100%,right 100%}}
+@keyframes ambitionChevron{from{background-position:center,left 100%,right 100%}to{background-position:center,left 0%,right 0%}}
+@keyframes wisdomColumns{from{background-position:center,0% 50%}to{background-position:center,100% 50%}}
+@keyframes loyaltyDiamond{from{background-position:center,10% 12%,90% 10%}to{background-position:center,90% 88%,10% 90%}}
+@media(prefers-reduced-motion:reduce){.stage.revealed .color-current{animation:none!important}.stage[data-house="gryffindor"].revealed .color-current,.stage[data-house="slytherin"].revealed .color-current{background-position:center,left 50%,right 50%}.stage[data-house="ravenclaw"].revealed .color-current{background-position:center,50% 50%}.stage[data-house="hufflepuff"].revealed .color-current{background-position:center,50% 50%,50% 50%}}
+
+
+/* Slytherin: an animated black and emerald checkerboard, with the broad cells
+   remaining large enough for independent Hue sampling zones. */
+.stage[data-house="slytherin"].revealed .color-current{
+ --tile:min(45cqw,58cqh);
+ background-image:radial-gradient(ellipse at 50% 52%,#00180fc7 0%,#00180f8c 21%,transparent 65%),conic-gradient(from 90deg,#020904 0deg 90deg,#139e57 90deg 180deg,#020904 180deg 270deg,#065b35 270deg 360deg);
+ background-size:100% 100%,var(--tile) var(--tile);background-repeat:no-repeat,repeat;
+ background-position:center,0 0;animation:serpentChecker 9s ease-in-out infinite alternate
+}
+@keyframes serpentChecker{from{background-position:center,0 0}to{background-position:center,var(--tile) var(--tile)}}
+@media(prefers-reduced-motion:reduce){.stage[data-house="slytherin"].revealed .color-current{animation:none!important;background-position:center,0 0}}
+
+
+/* Final lighting palette: saturated primaries against truly dark black zones. */
+.stage.revealed .color-current{opacity:.99;--centerShade:radial-gradient(ellipse at 50% 51%,#000c 0%,#0009 19%,transparent 64%);}
+.stage.revealed .color-current::after{opacity:.27;animation:shadowBlack 8s ease-in-out infinite alternate;background:linear-gradient(0deg,#000 0%,transparent 19%,transparent 82%,#000 100%)}
+.stage.revealed .magic::before{opacity:.08}
+.stage[data-house="gryffindor"].revealed .color-current{
+ --stripe:#030305 0%,#030305 10%,#2a0105 11%,#c50317 16%,#ff2537 23%,#e10018 29%,#a40311 34%,#030305 40%,#030305 46%;
+}
+.stage[data-house="slytherin"].revealed .color-current{
+ background-image:var(--centerShade),conic-gradient(from 90deg,#020805 0deg 90deg,#00c85a 90deg 180deg,#010503 180deg 270deg,#009c42 270deg 360deg);
+}
+.stage[data-house="ravenclaw"].revealed .color-current{
+ background-image:var(--centerShade),repeating-linear-gradient(90deg,#020305 0%,#020305 7%,#081a5e 8%,#073de2 12%,#1966ff 16%,#0649ff 20%,#0029aa 23%,#020305 27%);
+}
+.stage[data-house="hufflepuff"].revealed .color-current{
+ --tile:min(43cqw,60cqh);
+ background-image:var(--centerShade),linear-gradient(135deg,#030302 25%,transparent 25%),linear-gradient(225deg,#030302 25%,transparent 25%),linear-gradient(45deg,#030302 25%,transparent 25%),linear-gradient(315deg,#030302 25%,#ffcc00 25%);
+ background-size:100% 100%,var(--tile) var(--tile),var(--tile) var(--tile),var(--tile) var(--tile),var(--tile) var(--tile);
+ background-repeat:no-repeat,repeat,repeat,repeat,repeat;
+ animation:goldenDiamonds 11s ease-in-out infinite alternate;
+}
+@keyframes goldenDiamonds{from{background-position:center,0 0,0 0,0 0,0 0}to{background-position:center,var(--tile) var(--tile),var(--tile) var(--tile),var(--tile) var(--tile),var(--tile) var(--tile)}}
+@keyframes shadowBlack{from{opacity:.22}to{opacity:.39}}
+@media(prefers-reduced-motion:reduce){.stage.revealed .color-current::after{animation:none!important}.stage[data-house="hufflepuff"].revealed .color-current{animation:none!important;background-position:center,0 0,0 0,0 0,0 0}}
+
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="lion" viewBox="0 0 100 100"><path fill="currentColor" d="M50 7 61 15 73 14 78 26 89 35 82 48 85 62 73 71 68 85 52 90 37 82 24 87 17 72 10 61 17 48 10 35 22 26 24 15 39 17Z"/><path fill="#271c12" d="M26 38c4-15 17-19 24-19s21 4 25 19l-3 24-11 11-11 8-11-8-11-11z"/><path fill="currentColor" d="M29 39 44 42 42 48 31 46Zm42 0-15 3 2 6 11-2ZM50 47 41 59 50 64 59 59ZM35 65 43 68 50 72 57 68 65 65 61 77 50 82 39 77Z"/></symbol>
@@ -46,7 +173,7 @@
 <p class="readout" aria-live="polite" id="readout">Ready for the first guest.</p><p class="alert" id="alert" role="alert"></p>
 <p class="gamepad-note"><span class="pad a">A</span> Slytherin · <span class="pad b">B</span> Gryffindor · <span class="pad x">X</span> Ravenclaw · <span class="pad y">Y</span> Hufflepuff<br>LB = reset · RB = music &nbsp; <span id="padStatus">Gamepad ready when connected</span></p><p class="key"><kbd>1</kbd> Gryffindor &nbsp; <kbd>2</kbd> Slytherin &nbsp; <kbd>3</kbd> Ravenclaw &nbsp; <kbd>4</kbd> Hufflepuff &nbsp; <kbd>Esc</kbd> Reset</p></section>
 <section class="panel"><h2>Audience preview</h2><p class="sub">This is what everyone sees. No host controls appear on the TV.</p><div class="previewwrap"><div class="stage" id="preview"></div></div>
-<div class="setup"><strong>1.</strong> Connect laptop → Hue Sync Box → TV (or a supported extended wireless display).<br><strong>2.</strong> Press <strong>Win + P</strong> and select <strong>Extend</strong>.<br><strong>3.</strong> Open TV stage; drag the new window to your TV (or use Win + Shift + Left/Right). On the TV, press <strong>F11</strong> or double-click the scene for full screen.<br><strong>4.</strong> Start the Hue sync in Video or Game mode and try all four houses. For steady colors, choose lower intensity. Each result holds until Reset or your next choice. Click Enable music once (browser audio permission).</div></section>
+<div class="setup"><strong>1.</strong> Connect laptop → Hue Sync Box → TV (or a supported extended wireless display).<br><strong>2.</strong> Press <strong>Win + P</strong> and select <strong>Extend</strong>.<br><strong>3.</strong> Open TV stage; drag the new window to your TV (or use Win + Shift + Left/Right). On the TV, press <strong>F11</strong> or double-click the scene for full screen.<br><strong>4.</strong> Start the Hue sync in Video or Game mode and try all four houses. For steady colors, choose lower intensity. House-colored confetti and broad color waves continue until Reset or your next choice. Click Enable music once (browser audio permission).</div></section>
 </div></div>
 <div id="audience" class="stage" hidden></div><button class="fullscreenHint" id="fullscreen" hidden>Full screen</button><button class="sound-control" id="tvMusic" hidden>Enable music</button><audio id="score" src="hall-score.mp3" loop preload="auto"></audio><audio id="fanfare" src="reveal.mp3" preload="auto"></audio>
 <script>
@@ -65,10 +192,85 @@ function accent(){if(!soundEnabled)return;try{fanfare.currentTime=0;fanfare.play
 $('#music').onclick=toggleMusic;$('#tvMusic').onclick=toggleMusic;
 let channel;try{channel=new BroadcastChannel('sorting-ceremony-'+token)}catch(e){}
 function msg(target,kind,value){try{target?.postMessage({app:'sorting-ceremony',token,kind,value},sourceOrigin)}catch(e){}}
-function stageMarkup(el){el.innerHTML='<div class="scene"></div><div class="wash"></div><div class="magic" aria-hidden="true"></div><div class="particles" aria-hidden="true"></div><div class="edge"></div><div class="stagecopy"><div class="over"></div><svg class="crest" aria-hidden="true" viewBox="0 0 150 178"><path d="M75 7 141 26V104Q138 146 75 170 12 146 9 104V26Z" fill="var(--deep)" stroke="var(--accent)" stroke-width="4"/><path d="M75 17 131 34V102Q129 140 75 159 21 140 19 102V34Z" fill="var(--color)" stroke="var(--accent)" stroke-width="1.2"/><use class="animal" x="25" y="30" width="100" height="100" style="color:var(--accent)"/></svg><h2></h2><div class="under"></div></div>';
-const p=el.querySelector('.particles');for(let i=0;i<30;i++){const a=document.createElement('i');a.className='particle';a.style.cssText='--x:'+(Math.random()*100)+'%;--y:'+(Math.random()*100)+'%;--size:'+(1+Math.random()*3)+'px;--duration:'+(5+Math.random()*8)+'s;--delay:-'+(Math.random()*10)+'s';p.append(a)}for(let i=0;i<12;i++){let c=document.createElement('i');c.className='candle';let x=i<6?5+i*5.2:65+(i-6)*5.2;c.style.cssText='--x:'+x+'%;--y:'+(12+Math.random()*28)+'%;--duration:'+(5+Math.random()*5)+'s;--delay:-'+(Math.random()*7)+'s';p.append(c)}}
-function render(el,s){if(!el)return;const h=houses.find(i=>i.id===s.house),reveal=s.phase==='reveal'&&h;el.classList.toggle('revealed',!!reveal);el.classList.toggle('thinking',s.phase==='thinking');['color','deep','glow','accent'].forEach(k=>el.style.setProperty('--'+k,reveal?h[k]:({color:'#17110c',deep:'#0c0907',glow:'#20170d',accent:'#ffe0ad'}[k])));
-const over=el.querySelector('.over'),heading=el.querySelector('h2'),under=el.querySelector('.under'),animal=el.querySelector('.animal');
+// Separate rendered effects are set up once per stage and preserve the gamepad / audio workflow.
+const epicStages=new WeakMap(),reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function createEpic(el){
+ const effect=el.querySelector('.epic-fx'), light=el.querySelector('.lightfield');
+ const ctx=effect.getContext('2d'), lctx=light.getContext('2d',{alpha:true});
+ if(!ctx||!lctx)return;
+ const data={el,effect,light,ctx,lctx,w:0,h:0,phase:'idle',key:'',stamp:0,house:null,celebration:[],sparks:[],last:0,lastDraw:0};
+ epicStages.set(el,data);
+ // Normalized points approximate the background's candle and torch sources. Light changes every frame smoothly.
+ data.lamps=[[.035,.32,1.5],[.15,.24,.7],[.19,.42,1],[.245,.18,.6],[.31,.38,.7],[.38,.15,.6],[.64,.21,.7],[.69,.38,1],[.82,.17,.65],[.90,.33,1],[.965,.31,1.5],[.1,.58,.9],[.88,.53,.9]].map((p,i)=>({x:p[0],y:p[1],power:p[2],phase:i*1.619,pulse:.7+(i%5)*.12}));
+ if(typeof ResizeObserver==='function'){const obs=new ResizeObserver(()=>resizeEpic(data));obs.observe(el)}else window.addEventListener('resize',()=>resizeEpic(data));resizeEpic(data);
+ requestAnimationFrame(t=>epicTick(data,t));
+}
+function resizeEpic(d){const r=d.el.getBoundingClientRect();if(!r.width||!r.height)return;const scale=Math.min(1,1152/r.width,720/r.height),w=Math.max(1,Math.round(r.width*scale)),h=Math.max(1,Math.round(r.height*scale));if(w===d.w&&h===d.h)return;d.w=w;d.h=h;for(const c of [d.effect,d.light]){c.width=w;c.height=h;}}
+function random(a,b){return a+Math.random()*(b-a)}
+function confetto(d,burst=false){
+ const w=d.w,h=d.h,hse=d.house,base=({gryffindor:'#ff2034',slytherin:'#00d464',ravenclaw:'#165dff',hufflepuff:'#ffd000'}[hse.id]),accent=hse.accent,glow=hse.glow,colors=[base,accent,glow,accent,base,'#050505',base];
+ const side=Math.random()<.5?-1:1;
+ const x=burst?(side<0?random(-.05,.12)*w:random(.88,1.05)*w):random(0,w),y=burst?random(.6,.98)*h:random(-.24,-.04)*h;
+ return {x,y,vx:burst?-side*random(.12,.62)*w:random(-.035,.035)*w,vy:burst?-random(.32,.98)*h:random(.09,.17)*h,gravity:burst?random(.21,.36)*h:random(.023,.045)*h,rot:random(0,Math.PI*2),spin:random(-4.4,4.4),w:random(.012,.034)*w,h:random(.019,.047)*h,phase:random(0,Math.PI*2),color:colors[Math.floor(Math.random()*colors.length)],shape:Math.random()<.28?'ribbon':Math.random()<.27?'diamond':'rect',age:0,life:burst?random(5.8,9.5):random(7,12)};
+}
+function sparkle(d,magic){const a=random(0,Math.PI*2),r=random(.09,.30)*Math.min(d.w,d.h);return {x:d.w*.5+Math.cos(a)*r,y:d.h*.58+Math.sin(a)*r,vx:Math.cos(a)*random(12,70),vy:Math.sin(a)*random(10,60)-random(4,15),r:random(1.7,5.2),age:0,life:random(.65,2.2),a,magic}}
+function epicState(el,s,h){
+ const d=epicStages.get(el);if(!d)return;
+ const key=s.phase+'|'+(s.house||'')+'|'+(s.revealId||'');
+ if(key===d.key)return;d.key=key;d.phase=s.phase;d.house=h||null;d.stamp=performance.now();d.celebration=[];d.sparks=[];
+ if(s.phase==='reveal'&&h&&!reducedMotion.matches&&d.w){
+  for(let j=0;j<118;j++)d.celebration.push(confetto(d,true));
+  for(let j=0;j<34;j++)d.celebration.push(confetto(d,false));
+ }
+ if(s.phase==='thinking'&&!reducedMotion.matches)for(let j=0;j<36;j++)d.sparks.push(sparkle(d,true));
+}
+function epoxyStar(ctx,x,y,r){ctx.beginPath();ctx.moveTo(x,y-r*2.6);ctx.quadraticCurveTo(x+r*.8,y-r*.45,x+r*2.6,y);ctx.quadraticCurveTo(x+r*.7,y+r*.5,x,y+r*2.6);ctx.quadraticCurveTo(x-r*.6,y+r*.5,x-r*2.6,y);ctx.quadraticCurveTo(x-r*.7,y-r*.5,x,y-r*2.6);ctx.fill()}
+function epicTick(d,t){
+ requestAnimationFrame(next=>epicTick(d,next));if(!d.w||!d.h||document.hidden)return;
+ if(t-d.lastDraw<32)return;const dt=d.last?Math.min(.075,(t-d.last)/1000):.032;d.last=t;d.lastDraw=t;
+ const {ctx,lctx,w,h}=d;const tm=t/1000;ctx.clearRect(0,0,w,h);lctx.clearRect(0,0,w,h);if(reducedMotion.matches)return;
+ if(d.phase!=='reveal'){
+  for(const lamp of d.lamps){
+   let x=lamp.x*w+Math.sin(tm*.9+lamp.phase)*w*.004,y=lamp.y*h+Math.cos(tm*.8+lamp.phase)*h*.002;
+   let flicker=.72+.16*Math.sin(tm*2.3*lamp.pulse+lamp.phase)+.09*Math.sin(tm*4.3+lamp.phase*.6),radius=Math.min(w,h)*(.11+.055*lamp.power);
+   let g=lctx.createRadialGradient(x,y,0,x,y,radius);
+   g.addColorStop(0,'rgba(255,208,133,'+(.20*flicker*lamp.power)+')');g.addColorStop(.23,'rgba(255,157,60,'+(.12*flicker*lamp.power)+')');g.addColorStop(1,'rgba(255,122,15,0)');
+   lctx.fillStyle=g;lctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+  }
+ }
+ if(d.phase==='thinking'){
+  let elapsed=(t-d.stamp)/1000;
+  const cx=w*.5,cy=h*.59,r=Math.min(w,h)*(.19+.06*Math.sin(elapsed*.9));
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(elapsed*.85);
+  for(let j=0;j<6;j++){const a=j*Math.PI/3;ctx.beginPath();ctx.arc(0,0,r+j*2,a,a+.37+(.13*Math.sin(elapsed+j)));ctx.strokeStyle='rgba(255,218,150,.65)';ctx.lineWidth=Math.max(1,w*.002);ctx.stroke()}
+  ctx.restore();
+  if(d.sparks.length<95)for(let j=0;j<4;j++)d.sparks.push(sparkle(d,true));
+  d.sparks=d.sparks.filter(q=>q.age<q.life);for(const q of d.sparks){q.age+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;ctx.fillStyle='rgba(255,223,157,'+Math.max(0,Math.sin(Math.PI*q.age/q.life))*.95+')';epoxyStar(ctx,q.x,q.y,q.r*(.6+.4*Math.sin(q.age*5+q.a)))}
+ }
+ if(d.phase==='reveal'&&d.house){
+  const elapsed=(t-d.stamp)/1000;
+  if(!d.celebration.length&&elapsed<1){for(let j=0;j<130;j++)d.celebration.push(confetto(d,true))}
+  for(const q of d.celebration){q.age+=dt;q.vy+=q.gravity*dt;q.vx*=Math.pow(.82,dt);q.x+=(q.vx+Math.sin(q.phase+q.age*2)*w*.017)*dt;q.y+=q.vy*dt;q.rot+=q.spin*dt;
+   if(q.x<-w*.15||q.x>w*1.15||q.y>h*1.3||q.age>q.life)continue;
+   const fade=Math.min(1,(q.life-q.age)*1.25),face=Math.cos(q.phase+q.age*4.5);
+   // Keep the central name and crest legible; the TV's broad edges remain vibrant.
+   const inCenter=q.x>w*.28&&q.x<w*.72&&q.y>h*.17&&q.y<h*.82;
+   ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.rot);ctx.scale(Math.max(.14,Math.abs(face)),1);ctx.globalAlpha=fade*(inCenter?.28:.95);ctx.fillStyle=q.color;
+   if(q.shape==='ribbon'){ctx.beginPath();ctx.moveTo(-q.w/2,-q.h/2);ctx.lineTo(q.w*.45,-q.h/2);ctx.quadraticCurveTo(-q.w*.6,0,q.w*.5,q.h/2);ctx.lineTo(-q.w*.45,q.h/2);ctx.quadraticCurveTo(q.w*.1,0,-q.w/2,-q.h/2);ctx.fill()}
+   else if(q.shape==='diamond'){ctx.beginPath();ctx.moveTo(0,-q.h*.55);ctx.lineTo(q.w*.55,0);ctx.lineTo(0,q.h*.55);ctx.lineTo(-q.w*.55,0);ctx.closePath();ctx.fill()}
+   else ctx.fillRect(-q.w/2,-q.h/2,q.w,q.h);
+   ctx.fillStyle='rgba(255,255,255,.19)';if(face>.3)ctx.fillRect(-q.w/2,-q.h/2,q.w*.18,q.h*.9);ctx.restore();
+  }
+  d.celebration=d.celebration.filter(q=>q.x>-w*.15&&q.x<w*1.15&&q.y<h*1.3&&q.age<q.life);
+  const target=elapsed<7?170:105;
+  if(d.celebration.length<target&&Math.random()<.8){d.celebration.push(confetto(d,false));if(d.celebration.length+1<target)d.celebration.push(confetto(d,false));}
+ }
+}
+
+function stageMarkup(el){el.innerHTML='<div class="scene"></div><div class="wash"></div><div class="color-current" aria-hidden="true"></div><div class="hall-shadow" aria-hidden="true"></div><canvas class="lightfield" aria-hidden="true"></canvas><div class="magic" aria-hidden="true"></div><div class="house-seal" aria-hidden="true"></div><div class="spell-circle" aria-hidden="true"></div><canvas class="epic-fx" aria-hidden="true"></canvas><div class="particles" aria-hidden="true"></div><div class="edge"></div><div class="stagecopy"><div class="over"></div><svg class="crest" aria-hidden="true" viewBox="0 0 150 178"><path d="M75 7 141 26V104Q138 146 75 170 12 146 9 104V26Z" fill="var(--deep)" stroke="var(--accent)" stroke-width="4"/><path d="M75 17 131 34V102Q129 140 75 159 21 140 19 102V34Z" fill="var(--color)" stroke="var(--accent)" stroke-width="1.2"/><use class="animal" x="25" y="30" width="100" height="100" style="color:var(--accent)"/></svg><h2></h2><div class="under"></div></div>';
+const p=el.querySelector('.particles');for(let i=0;i<30;i++){const a=document.createElement('i');a.className='particle';a.style.cssText='--x:'+(Math.random()*100)+'%;--y:'+(Math.random()*100)+'%;--size:'+(1+Math.random()*3)+'px;--duration:'+(5+Math.random()*8)+'s;--delay:-'+(Math.random()*10)+'s';p.append(a)}for(let i=0;i<22;i++){let c=document.createElement('i');c.className='candle';let x=i<11?3+i*3.55:61+(i-11)*3.55;c.style.cssText='--x:'+x+'%;--y:'+(5+Math.random()*40)+'%;--duration:'+(3.5+Math.random()*6)+'s;--delay:-'+(Math.random()*7)+'s;--flicker:'+(1.1+Math.random()*1.4)+'s';p.append(c)}createEpic(el)}
+function render(el,s){if(!el)return;const h=houses.find(i=>i.id===s.house),reveal=s.phase==='reveal'&&h;el.classList.toggle('revealed',!!reveal);el.dataset.house=reveal?h.id:'';el.classList.toggle('thinking',s.phase==='thinking');['color','deep','glow','accent'].forEach(k=>el.style.setProperty('--'+k,reveal?h[k]:({color:'#17110c',deep:'#0c0907',glow:'#20170d',accent:'#ffe0ad'}[k])));
+epicState(el,s,h);const over=el.querySelector('.over'),heading=el.querySelector('h2'),under=el.querySelector('.under'),animal=el.querySelector('.animal');
 if(reveal){animal.setAttribute('href','#'+h.symbol);over.textContent=s.name?s.name+' · Welcome to':'The Sorting Hat has spoken';heading.textContent=h.name+'!';under.textContent=h.trait;}
 else if(s.phase==='thinking'){over.textContent=s.name||'The Sorting Hat';heading.textContent='Hmm…';under.textContent='Where shall I place you?';}
 else {over.textContent='Hogwarts School of Witchcraft & Wizardry';heading.textContent='The Sorting Ceremony';under.textContent='The Hat awaits.';}}
@@ -88,7 +290,7 @@ if(stageMode){
 document.body.classList.add('on-stage');$('#audience').hidden=false;$('#fullscreen').hidden=false;stageMarkup($('#audience'));render($('#audience'),state);$('#audience').ondblclick=full;$('#fullscreen').onclick=full;
 if(tvMode){$('#tvMusic').hidden=false;}if(!tvMode){function hello(){msg(window.opener,'ready');channel?.postMessage({app:'sorting-ceremony',token,kind:'ready'});}hello();setInterval(hello,2200);}
 else {
-let t;function tvChoose(id){clearTimeout(t);render($('#audience'),{phase:'thinking',house:null,name:''});t=setTimeout(()=>{render($('#audience'),{phase:'reveal',house:id,name:''});accent()},3000)}
+let t;function tvChoose(id){clearTimeout(t);render($('#audience'),{phase:'thinking',house:null,name:''});t=setTimeout(()=>{render($('#audience'),{phase:'reveal',house:id,name:'',revealId:Date.now()});accent()},3000)}
 function tvReset(){clearTimeout(t);render($('#audience'),{phase:'idle',house:null,name:''})}
 watchGamepad(tvChoose,tvReset,null);
 document.addEventListener('keydown',e=>{if(e.repeat)return;let k=e.key.toLowerCase();let m={a:'slytherin',b:'gryffindor',x:'ravenclaw',y:'hufflepuff','1':'gryffindor','2':'slytherin','3':'ravenclaw','4':'hufflepuff'};if(m[k]){e.preventDefault();tvChoose(m[k])}else if(k==='escape'||k==='r')tvReset()})
@@ -99,7 +301,7 @@ $('#houses').innerHTML=houses.map((h,i)=>'<button class="house" data-house="'+h.
 function updateLink(){const up=linked&&Date.now()-lastSeen<7500&&!(stageWindow?.closed);$('#connection').classList.toggle('connected',up);$('#connectionText').textContent=up?'TV stage connected':stageWindow&&!stageWindow.closed?'Connecting to TV stage…':'TV window not open';$('#launch').textContent=up?'Focus TV stage':'Open TV stage';}
 setInterval(updateLink,1000);
 $('#launch').onclick=()=>{if(stageWindow&&!stageWindow.closed){stageWindow.focus();return}const u=new URL(location.href);u.search='';u.searchParams.set('stage',token);u.hash='';stageWindow=window.open(u.href,'sorting-stage-'+token,'popup,width=1100,height=680,resizable=yes');linked=false;$('#alert').textContent=stageWindow?'':'Allow pop-ups for this page, then click Open TV stage again.';updateLink();};
-function finish(){if(!pending)return;clearTimeout(timer);state={phase:'reveal',house:pending.house,name:pending.name};const h=houses.find(x=>x.id===pending.house);pending=null;$('#skip').disabled=true;$('#readout').textContent='Revealed: '+h.name+(state.name?' · '+state.name:'');publish();accent();}
+function finish(){if(!pending)return;clearTimeout(timer);state={phase:'reveal',house:pending.house,name:pending.name,revealId:Date.now()};const h=houses.find(x=>x.id===pending.house);pending=null;$('#skip').disabled=true;$('#readout').textContent='Revealed: '+h.name+(state.name?' · '+state.name:'');publish();accent();}
 function choose(id){if(!houses.some(x=>x.id===id))return;clearTimeout(timer);pending={house:id,name:$('#name').value.trim()};$('#alert').textContent='';if($('#suspense').checked){state={phase:'thinking',house:null,name:pending.name};$('#readout').textContent='Hat is deliberating…';$('#skip').disabled=false;publish();timer=setTimeout(finish,3000)}else finish();}
 function reset(){clearTimeout(timer);pending=null;state={phase:'idle',house:null,name:''};$('#name').value='';$('#skip').disabled=true;$('#readout').textContent='Ready for the next guest.';publish();}
 $('#houses').addEventListener('click',e=>{const b=e.target.closest('button[data-house]');if(b)choose(b.dataset.house)});$('#reset').onclick=reset;$('#skip').onclick=finish;watchGamepad(choose,reset,$('#padStatus'));
