@@ -1,11 +1,11 @@
 # The Sorting Ceremony
 Fan-made, unofficial manual four-house sorting show. No account data, no questions, no random selection, no analytics or server. Enter a first name only if desired; it stays in your local browser session.
 
-## Current release: v20 — Live now
+## Current release: v21 — Live now
 
-**[Launch v20 on Xbox / TV](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=20)** · **[Launch v20 on laptop](https://lawsonmode.github.io/sorting-ceremony/?v=20)**
+**[Launch v21 on Xbox / TV](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=21)** · **[Launch v21 on laptop](https://lawsonmode.github.io/sorting-ceremony/?v=21)**
 
-New in v20: new prerecorded natural-sounding spoken house-name clips, mixed with a stone-hall echo and their original trumpet fanfares. Full-screen rich house colors, black outlines, engraved shields, and quiet timber hall ambience remain.
+New in v21: user-selected voice B, aged to a lower and more weathered tone with only a touch of room reflection, followed by original trumpet fanfares. Full-screen rich house colors and quiet timber ambience remain. The standalone Hue test lab is also available.
 
 ## Hue Sync Lighting Lab
 
@@ -13,13 +13,13 @@ New in v20: new prerecorded natural-sounding spoken house-name clips, mixed with
 
 ## Launch the live ceremony
 
-- **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=20)** — use the Xbox face buttons directly.
-- **[Laptop host console](https://lawsonmode.github.io/sorting-ceremony/?v=20)** — choose houses privately and open the linked TV stage on a second screen.
+- **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=21)** — use the Xbox face buttons directly.
+- **[Laptop host console](https://lawsonmode.github.io/sorting-ceremony/?v=21)** — choose houses privately and open the linked TV stage on a second screen.
 
 Both are public and require no sign-in.
 
 - [Xbox controller test](https://lawsonmode.github.io/sorting-ceremony/controller-test.html) — see locally whether Edge passes gamepad buttons.
-- [Xbox browsing controls fallback](https://lawsonmode.github.io/sorting-ceremony/?tv=1&controls=1&v=20) — point at a house and press A; controls hide during the show.
+- [Xbox browsing controls fallback](https://lawsonmode.github.io/sorting-ceremony/?tv=1&controls=1&v=21) — point at a house and press A; controls hide during the show.
 
 The TV route now defaults to an optimized rendering profile: oversized continuously scrolling panels, a stationary central crest and name, no confetti or rotating glimmer. Game controls mode is still required for direct face buttons.
 
