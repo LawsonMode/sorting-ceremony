@@ -3,10 +3,15 @@ Fan-made, unofficial manual four-house sorting show. No account data, no questio
 
 ## Launch the live ceremony
 
-- **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=11)** — use the Xbox face buttons directly.
-- **[Laptop host console](https://lawsonmode.github.io/sorting-ceremony/?v=11)** — choose houses privately and open the linked TV stage on a second screen.
+- **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=12)** — use the Xbox face buttons directly.
+- **[Laptop host console](https://lawsonmode.github.io/sorting-ceremony/?v=12)** — choose houses privately and open the linked TV stage on a second screen.
 
 Both are public and require no sign-in.
+
+- [Xbox controller test](https://lawsonmode.github.io/sorting-ceremony/controller-test.html) — see locally whether Edge passes gamepad buttons.
+- [Xbox browsing controls fallback](https://lawsonmode.github.io/sorting-ceremony/?tv=1&controls=1&v=12) — point at a house and press A; controls hide during the show.
+
+The TV route now defaults to an optimized rendering profile: faster panel motion, fewer confetti particles, smaller effect canvas, and no rotating glimmer. Game controls mode is still required for direct face buttons.
 
 ## Laptop + extended display
 Open the main page, connect your display, select Win+P > Extend, click Open TV stage and move that popup to the TV. F11 or double-click gives fullscreen. Use host buttons or 1–4. Toggle suspense to skip the 3-second pause.
