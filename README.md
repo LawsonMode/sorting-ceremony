@@ -7,6 +7,10 @@ Fan-made, unofficial manual four-house sorting show. No account data, no questio
 
 New in v20: new prerecorded natural-sounding spoken house-name clips, mixed with a stone-hall echo and their original trumpet fanfares. Full-screen rich house colors, black outlines, engraved shields, and quiet timber hall ambience remain.
 
+## Hue Sync Lighting Lab
+
+**[Open Hue pattern test](https://lawsonmode.github.io/sorting-ceremony/hue-test.html)** — full house-color wash, sweeping bands, moving checker, tone-on-tone motion, and a fixed four-corner zone map. Face buttons choose house colors; LB/RB cycle patterns. This test does not change the ceremony.
+
 ## Launch the live ceremony
 
 - **[Xbox / TV mode — open the Sorting Hat](https://lawsonmode.github.io/sorting-ceremony/?tv=1&v=20)** — use the Xbox face buttons directly.
