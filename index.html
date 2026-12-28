@@ -316,7 +316,7 @@
    keeps artwork loading and rendering lightweight on Xbox. */
 .stage.revealed .crest,.performance-mode .stage.revealed .crest{
  width:min(40cqh,28cqw);height:min(40cqh,28cqw);
- background-image:url('house-crests.webp?v=21');background-repeat:no-repeat;background-size:200% 200%;flex:none;overflow:hidden;
+ background-image:url('house-crests.webp?v=22');background-repeat:no-repeat;background-size:200% 200%;flex:none;overflow:hidden;
 }
 .stage.revealed .crest > *{visibility:hidden}
 .stage[data-house="gryffindor"] .crest{background-position:0 0}
@@ -340,7 +340,35 @@
  filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 2px #000) drop-shadow(0 7px 7px #000b);
 }
 
-</style><link rel="preload" as="image" href="house-crests.webp?v=21"></head><body>
+
+/* v22: lab-tested two-color Hue zones, without full-screen black areas.
+   The moving geometry is composited on the same repeating transform-only
+   track. Central name and original crest are still static and outlined. */
+.stage[data-house="gryffindor"] .pattern-tile{
+ background-color:#ffc02d;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 360' preserveAspectRatio='none'%3E%3Cpath fill='%23ffc02d' d='M0 0h1000v360H0z'/%3E%3Cpath fill='%23b61d3e' d='M0 180L500 0 1000 180V360L500 180 0 360Z'/%3E%3C/svg%3E");
+ background-size:100% 100%;
+}
+.stage[data-house="slytherin"] .pattern-tile{
+ background-color:#00964e;
+ background-image:conic-gradient(from 90deg,#a5e9ff 0deg 90deg,#00964e 90deg 180deg,#a5e9ff 180deg 270deg,#00964e 270deg 360deg);
+ background-size:100% 100%;
+}
+.stage[data-house="ravenclaw"] .pattern-tile{
+ background-color:#1d50cc;
+ background-image:linear-gradient(90deg,#1d50cc 0 50%,#e49134 50% 100%);
+ background-size:100% 100%;
+}
+.stage[data-house="hufflepuff"] .pattern-tile{
+ background-color:#ecb32a;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cpath fill='%23db6508' d='M0 0h1000v600H0z'/%3E%3Cpath fill='%23ecb32a' d='M500 0 1000 300 500 600 0 300Z'/%3E%3C/svg%3E");
+ background-size:50% 100%;
+}
+.stage[data-house="gryffindor"].revealed .pattern-track,
+.stage[data-house="slytherin"].revealed .pattern-track,
+.stage[data-house="ravenclaw"].revealed .pattern-track,
+.stage[data-house="hufflepuff"].revealed .pattern-track{animation-duration:6s}
+</style><link rel="preload" as="image" href="house-crests.webp?v=22"></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="lion" viewBox="0 0 100 100"><path fill="currentColor" d="M50 7 61 15 73 14 78 26 89 35 82 48 85 62 73 71 68 85 52 90 37 82 24 87 17 72 10 61 17 48 10 35 22 26 24 15 39 17Z"/><path fill="#271c12" d="M26 38c4-15 17-19 24-19s21 4 25 19l-3 24-11 11-11 8-11-8-11-11z"/><path fill="currentColor" d="M29 39 44 42 42 48 31 46Zm42 0-15 3 2 6 11-2ZM50 47 41 59 50 64 59 59ZM35 65 43 68 50 72 57 68 65 65 61 77 50 82 39 77Z"/></symbol>
 <symbol id="snake" viewBox="0 0 100 100"><path d="M71 17C28 4 13 39 39 49c12 5 43-1 45 13 4 26-62 30-62 7 0-8 9-11 19-8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M63 9 84 14 89 25 72 32 58 20Z" fill="currentColor"/><path d="m80 24 10 9 5-5m-5 5 6 2" stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round"/><circle cx="78" cy="19" r="2.8" fill="#10271f"/></symbol>
@@ -348,7 +376,7 @@
 <symbol id="badger" viewBox="0 0 100 100"><path fill="currentColor" d="M19 36 14 23 19 12 32 11 39 24Q50 20 61 24L68 11 81 12 86 23 81 36 85 56 71 78 50 92 29 78 15 56Z"/><path fill="#211b13" d="M23 29 34 26 47 66 33 75 20 53ZM77 29 66 26 53 66 67 75 80 53Z"/><path fill="#211b13" d="m44 73 6 4 6-4-1 9-5 5-5-5Z"/><circle cx="33" cy="47" r="3" fill="currentColor"/><circle cx="67" cy="47" r="3" fill="currentColor"/></symbol>
 </svg>
 <div class="host" id="host">
-<header class="mast"><div><p class="kicker">Hogwarts · Host only</p><h1>The Sorting Ceremony</h1><p class="sub">You decide. The Hat makes the announcement. <a href="?tv=1&v=21" id="tvModeLink">Controller-only TV mode</a></p></div><div><button id="launch" class="btn primary">Open TV stage</button><p class="status" id="connection"><span class="dot"></span><span id="connectionText">TV window not open</span></p></div></header>
+<header class="mast"><div><p class="kicker">Hogwarts · Host only</p><h1>The Sorting Ceremony</h1><p class="sub">You decide. The Hat makes the announcement. <a href="?tv=1&v=22" id="tvModeLink">Controller-only TV mode</a></p></div><div><button id="launch" class="btn primary">Open TV stage</button><p class="status" id="connection"><span class="dot"></span><span id="connectionText">TV window not open</span></p></div></header>
 <div class="layout">
 <section class="panel"><h2>Select a house</h2><p class="sub">Only this laptop shows the choice. Each button starts the reveal.</p><label class="label" for="name">Guest name (optional)</label><input type="text" id="name" maxlength="55" autocomplete="off" placeholder="Who is being sorted?">
 <div class="houses" id="houses"></div>
@@ -361,7 +389,7 @@
 </div></div>
 <div id="audience" class="stage" hidden></div><button class="fullscreenHint" id="fullscreen" hidden>Full screen</button><button class="sound-control" id="tvMusic" hidden>Enable sound</button>
 <button class="pointer-launch" id="pointerLaunch" hidden>House controls</button>
-<div class="pointer-panel" id="pointerPanel" hidden><p>Browsing mode: point to a house and press A. The choices hide during the reveal.</p><div class="selector-row" id="pointerHouses"></div><div class="small-row"><button id="pointerReset">Reset Hat</button><button id="pointerHide">Hide controls</button></div></div><audio id="score" src="hall-rafters.mp3?v=21" loop preload="auto"></audio><audio id="fanfare" src="elder-reveal-gryffindor.mp3?v=21" preload="auto"></audio>
+<div class="pointer-panel" id="pointerPanel" hidden><p>Browsing mode: point to a house and press A. The choices hide during the reveal.</p><div class="selector-row" id="pointerHouses"></div><div class="small-row"><button id="pointerReset">Reset Hat</button><button id="pointerHide">Hide controls</button></div></div><audio id="score" src="hall-rafters.mp3?v=22" loop preload="auto"></audio><audio id="fanfare" src="elder-reveal-gryffindor.mp3?v=22" preload="auto"></audio>
 <script>
 const houses=[
 {id:'gryffindor',name:'Gryffindor',symbol:'lion',trait:'Courage · Bravery · Determination',color:'#a81221',deep:'#35050a',glow:'#cc2634',accent:'#ffe097',short:'Scarlet & gold'},
@@ -374,7 +402,7 @@ const leanMode=params.get('lite')!=='0'&&(tvMode||params.has('lite')||/Xbox/i.te
 const sourceOrigin=location.protocol==='file:'?'*':location.origin;
 let stageWindow=null, linked=false, state={phase:'idle',house:null,name:''},timer=null,pending=null,lastSeen=0;
 let soundEnabled=false,soundBusy=false,soundHouse=null,audioRun=0;const score=$('#score'),fanfare=$('#fanfare');score.volume=.32;fanfare.volume=.95;
-const hallAudio='hall-rafters.mp3?v=21';
+const hallAudio='hall-rafters.mp3?v=22';
 function setMusicText(){for(const b of [$('#music'),$('#tvMusic')]){b.textContent=soundEnabled?'Mute sound':'Enable sound';b.classList.toggle('playing',soundEnabled)}}
 function setAudio(el,src){if(el.getAttribute('src')!==src)el.setAttribute('src',src)}
 function startHall(){audioRun++;soundHouse=null;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();setAudio(score,hallAudio);score.volume=.32;if(soundEnabled)score.play().catch(()=>{})}
@@ -385,7 +413,7 @@ async function toggleMusic(){if(soundBusy)return;soundBusy=true;try{
 function accent(houseId){if(!houses.some(h=>h.id===houseId))return;
  const run=++audioRun;soundHouse=houseId;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();score.pause();
  setAudio(score,hallAudio);score.volume=.32;
- setAudio(fanfare,'elder-reveal-'+houseId+'.mp3?v=21');fanfare.muted=false;fanfare.currentTime=0;fanfare.volume=.95;
+ setAudio(fanfare,'elder-reveal-'+houseId+'.mp3?v=22');fanfare.muted=false;fanfare.currentTime=0;fanfare.volume=.95;
  const after=()=>{if(audioRun!==run||soundHouse!==houseId||!soundEnabled)return;score.play().catch(()=>{})};
  fanfare.onended=after;fanfare.onerror=after;if(soundEnabled)fanfare.play().catch(after)
 }
