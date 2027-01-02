@@ -316,7 +316,7 @@
    keeps artwork loading and rendering lightweight on Xbox. */
 .stage.revealed .crest,.performance-mode .stage.revealed .crest{
  width:min(40cqh,28cqw);height:min(40cqh,28cqw);
- background-image:url('house-crests.webp?v=22');background-repeat:no-repeat;background-size:200% 200%;flex:none;overflow:hidden;
+ background-image:url('house-crests.webp?v=23');background-repeat:no-repeat;background-size:200% 200%;flex:none;overflow:hidden;
 }
 .stage.revealed .crest > *{visibility:hidden}
 .stage[data-house="gryffindor"] .crest{background-position:0 0}
@@ -368,7 +368,47 @@
 .stage[data-house="slytherin"].revealed .pattern-track,
 .stage[data-house="ravenclaw"].revealed .pattern-track,
 .stage[data-house="hufflepuff"].revealed .pattern-track{animation-duration:6s}
-</style><link rel="preload" as="image" href="house-crests.webp?v=22"></head><body>
+
+/* Isolated hall preview: four colored fabric banners and a single slow composited blue wisp. */
+.stage:not(.revealed) .scene:after{background:linear-gradient(#07112055 0%,transparent 35%,#07101d88 100%)}
+.stage:not(.revealed) .hall-shadow{opacity:.65;background:linear-gradient(105deg,#07112244 0%,transparent 35%,#0003 50%,transparent 65%,#0a172b44 100%)}
+.hall-hue{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;transition:opacity .7s}
+.stage.revealed .hall-hue{display:none!important}
+.hall-banner{position:absolute;top:16%;width:12.4%;height:47%;border-top:2px solid var(--trim);background:linear-gradient(90deg,#0003 0%,transparent 22%,#ffffff09 49%,transparent 71%,#0004 100%),var(--cloth);clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);box-shadow:inset 0 0 0 2px var(--trim);opacity:.86}
+.hall-banner:before{content:"";position:absolute;inset:3% 7% 14%;border:1px solid var(--trim)}
+.hall-banner:after{content:"";position:absolute;left:15%;right:15%;top:24%;aspect-ratio:1;background-image:url('house-crests.webp?v=23');background-repeat:no-repeat;background-size:200% 200%;background-position:var(--crest);opacity:.95}
+.hall-banner.g{left:3%;--cloth:#a51f16;--trim:#e2ad36;--crest:0 0}
+.hall-banner.h{left:17%;top:12%;height:39%;--cloth:#d39b19;--trim:#7a4d10;--crest:100% 100%}
+.hall-banner.r{right:17%;top:12%;height:39%;--cloth:#2046a8;--trim:#d08a38;--crest:0 100%}
+.hall-banner.s{right:3%;--cloth:#008c49;--trim:#b6d2d9;--crest:100% 0}
+.hall-wisp{position:absolute;width:44%;height:43%;top:23%;left:-48%;pointer-events:none;background:radial-gradient(ellipse at 62% 48%,#8fe3ffb8 0%,#4b99e688 18%,#235eb84d 38%,#1d409d20 54%,transparent 72%);opacity:0;animation:wispPass 24s linear infinite;will-change:transform,opacity;transform:translate3d(0,0,0)}
+@keyframes wispPass{0%,13%{transform:translate3d(0,18%,0);opacity:0}19%{opacity:.65}36%{transform:translate3d(175%,0,0);opacity:.98}54%{transform:translate3d(345%,-15%,0);opacity:.65}63%,100%{transform:translate3d(360%,-18%,0);opacity:0}}
+.stage.thinking .hall-wisp{animation:wispPass 10s linear infinite}
+.performance-mode .stage:not(.revealed) .candle{opacity:1;height:4.4cqh;width:.64cqh}
+.performance-mode .stage:not(.revealed) .candle:before{width:.85cqh;height:1.38cqh}
+@media(prefers-reduced-motion:reduce){.hall-wisp{display:none!important}.hall-banner{opacity:.86}}
+.stage[data-house="gryffindor"] .pattern-tile{background-color:#ffc02d;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 360' preserveAspectRatio='none'%3E%3Cpath fill='%23ffc02d' d='M0 0h1000v360H0z'/%3E%3Cpath fill='%23a51f16' d='M0 180L500 0 1000 180V360L500 180 0 360Z'/%3E%3C/svg%3E");background-size:100% 100%}
+
+/* The four banners cycle around the corner slots. The jumps occur only when fully transparent. */
+.hall-banner{width:14%;height:32%;animation:cornerBanners 48s linear infinite;will-change:transform,opacity}
+.hall-banner.g,.hall-banner.h,.hall-banner.r,.hall-banner.s{left:4%;right:auto;top:9%;height:32%}
+.hall-banner.g{animation-delay:0s}.hall-banner.h{animation-delay:-12s}.hall-banner.r{animation-delay:-24s}.hall-banner.s{animation-delay:-36s}
+@keyframes cornerBanners{
+ 0%,2%{transform:translate3d(0,0,0);opacity:0}
+ 6%,20%{transform:translate3d(0,0,0);opacity:.92}
+ 24.9%{transform:translate3d(0,0,0);opacity:0}
+ 25%,27%{transform:translate3d(78cqw,0,0);opacity:0}
+ 31%,45%{transform:translate3d(78cqw,0,0);opacity:.92}
+ 49.9%{transform:translate3d(78cqw,0,0);opacity:0}
+ 50%,52%{transform:translate3d(78cqw,50cqh,0);opacity:0}
+ 56%,70%{transform:translate3d(78cqw,50cqh,0);opacity:.92}
+ 74.9%{transform:translate3d(78cqw,50cqh,0);opacity:0}
+ 75%,77%{transform:translate3d(0,50cqh,0);opacity:0}
+ 81%,95%{transform:translate3d(0,50cqh,0);opacity:.92}
+ 100%{transform:translate3d(0,50cqh,0);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.hall-banner{animation:none!important;opacity:.9}.hall-banner.g{left:4%;top:9%}.hall-banner.h{left:82%;top:9%}.hall-banner.r{left:82%;top:59%}.hall-banner.s{left:4%;top:59%}}
+</style><link rel="preload" as="image" href="house-crests.webp?v=23"></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="lion" viewBox="0 0 100 100"><path fill="currentColor" d="M50 7 61 15 73 14 78 26 89 35 82 48 85 62 73 71 68 85 52 90 37 82 24 87 17 72 10 61 17 48 10 35 22 26 24 15 39 17Z"/><path fill="#271c12" d="M26 38c4-15 17-19 24-19s21 4 25 19l-3 24-11 11-11 8-11-8-11-11z"/><path fill="currentColor" d="M29 39 44 42 42 48 31 46Zm42 0-15 3 2 6 11-2ZM50 47 41 59 50 64 59 59ZM35 65 43 68 50 72 57 68 65 65 61 77 50 82 39 77Z"/></symbol>
 <symbol id="snake" viewBox="0 0 100 100"><path d="M71 17C28 4 13 39 39 49c12 5 43-1 45 13 4 26-62 30-62 7 0-8 9-11 19-8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M63 9 84 14 89 25 72 32 58 20Z" fill="currentColor"/><path d="m80 24 10 9 5-5m-5 5 6 2" stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round"/><circle cx="78" cy="19" r="2.8" fill="#10271f"/></symbol>
@@ -376,7 +416,7 @@
 <symbol id="badger" viewBox="0 0 100 100"><path fill="currentColor" d="M19 36 14 23 19 12 32 11 39 24Q50 20 61 24L68 11 81 12 86 23 81 36 85 56 71 78 50 92 29 78 15 56Z"/><path fill="#211b13" d="M23 29 34 26 47 66 33 75 20 53ZM77 29 66 26 53 66 67 75 80 53Z"/><path fill="#211b13" d="m44 73 6 4 6-4-1 9-5 5-5-5Z"/><circle cx="33" cy="47" r="3" fill="currentColor"/><circle cx="67" cy="47" r="3" fill="currentColor"/></symbol>
 </svg>
 <div class="host" id="host">
-<header class="mast"><div><p class="kicker">Hogwarts · Host only</p><h1>The Sorting Ceremony</h1><p class="sub">You decide. The Hat makes the announcement. <a href="?tv=1&v=22" id="tvModeLink">Controller-only TV mode</a></p></div><div><button id="launch" class="btn primary">Open TV stage</button><p class="status" id="connection"><span class="dot"></span><span id="connectionText">TV window not open</span></p></div></header>
+<header class="mast"><div><p class="kicker">Hogwarts · Host only</p><h1>The Sorting Ceremony</h1><p class="sub">You decide. The Hat makes the announcement. <a href="?tv=1&v=23" id="tvModeLink">Controller-only TV mode</a></p></div><div><button id="launch" class="btn primary">Open TV stage</button><p class="status" id="connection"><span class="dot"></span><span id="connectionText">TV window not open</span></p></div></header>
 <div class="layout">
 <section class="panel"><h2>Select a house</h2><p class="sub">Only this laptop shows the choice. Each button starts the reveal.</p><label class="label" for="name">Guest name (optional)</label><input type="text" id="name" maxlength="55" autocomplete="off" placeholder="Who is being sorted?">
 <div class="houses" id="houses"></div>
@@ -385,14 +425,14 @@
 <p class="readout" aria-live="polite" id="readout">Ready for the first guest.</p><p class="alert" id="alert" role="alert"></p>
 <p class="gamepad-note"><span class="pad a">A</span> Slytherin · <span class="pad b">B</span> Gryffindor · <span class="pad x">X</span> Ravenclaw · <span class="pad y">Y</span> Hufflepuff<br>LB = reset · RB = sound &nbsp; <span id="padStatus">Gamepad ready when connected</span></p><p class="key"><kbd>1</kbd> Gryffindor &nbsp; <kbd>2</kbd> Slytherin &nbsp; <kbd>3</kbd> Ravenclaw &nbsp; <kbd>4</kbd> Hufflepuff &nbsp; <kbd>Esc</kbd> Reset</p></section>
 <section class="panel"><h2>Audience preview</h2><p class="sub">This is what everyone sees. No host controls appear on the TV.</p><div class="previewwrap"><div class="stage" id="preview"></div></div>
-<div class="setup"><strong>1.</strong> Connect laptop → Hue Sync Box → TV (or a supported extended wireless display).<br><strong>2.</strong> Press <strong>Win + P</strong> and select <strong>Extend</strong>.<br><strong>3.</strong> Open TV stage; drag the new window to your TV (or use Win + Shift + Left/Right). On the TV, press <strong>F11</strong> or double-click the scene for full screen.<br><strong>4.</strong> Start the Hue sync in Video or Game mode and try all four houses. For steady colors, choose lower intensity. Large black-and-house-color panels scroll until Reset or your next choice. Click Enable sound once for subtle hall ambience and trumpet fanfares (browser audio permission).</div></section>
+<div class="setup"><strong>1.</strong> Connect laptop → Hue Sync Box → TV (or a supported extended wireless display).<br><strong>2.</strong> Press <strong>Win + P</strong> and select <strong>Extend</strong>.<br><strong>3.</strong> Open TV stage; drag the new window to your TV (or use Win + Shift + Left/Right). On the TV, press <strong>F11</strong> or double-click the scene for full screen.<br><strong>4.</strong> Start the Hue sync in Video or Game mode and try all four houses. For steady colors, choose lower intensity. Large contrasting house-color panels scroll until Reset or your next choice. The waiting hall rotates banners through four corners. Click Enable sound once for subtle hall ambience and trumpet fanfares (browser audio permission).</div></section>
 </div></div>
 <div id="audience" class="stage" hidden></div><button class="fullscreenHint" id="fullscreen" hidden>Full screen</button><button class="sound-control" id="tvMusic" hidden>Enable sound</button>
 <button class="pointer-launch" id="pointerLaunch" hidden>House controls</button>
-<div class="pointer-panel" id="pointerPanel" hidden><p>Browsing mode: point to a house and press A. The choices hide during the reveal.</p><div class="selector-row" id="pointerHouses"></div><div class="small-row"><button id="pointerReset">Reset Hat</button><button id="pointerHide">Hide controls</button></div></div><audio id="score" src="hall-rafters.mp3?v=22" loop preload="auto"></audio><audio id="fanfare" src="elder-reveal-gryffindor.mp3?v=22" preload="auto"></audio>
+<div class="pointer-panel" id="pointerPanel" hidden><p>Browsing mode: point to a house and press A. The choices hide during the reveal.</p><div class="selector-row" id="pointerHouses"></div><div class="small-row"><button id="pointerReset">Reset Hat</button><button id="pointerHide">Hide controls</button></div></div><audio id="score" src="hall-rafters.mp3?v=23" loop preload="auto"></audio><audio id="fanfare" src="elder-reveal-gryffindor.mp3?v=23" preload="auto"></audio>
 <script>
 const houses=[
-{id:'gryffindor',name:'Gryffindor',symbol:'lion',trait:'Courage · Bravery · Determination',color:'#a81221',deep:'#35050a',glow:'#cc2634',accent:'#ffe097',short:'Scarlet & gold'},
+{id:'gryffindor',name:'Gryffindor',symbol:'lion',trait:'Courage · Bravery · Determination',color:'#a51f16',deep:'#350c08',glow:'#cf3e25',accent:'#ffe097',short:'Scarlet & gold'},
 {id:'slytherin',name:'Slytherin',symbol:'snake',trait:'Ambition · Resourcefulness · Resolve',color:'#087448',deep:'#002c20',glow:'#12945a',accent:'#e1f4ee',short:'Emerald & silver'},
 {id:'ravenclaw',name:'Ravenclaw',symbol:'eagle',trait:'Wisdom · Wit · Creativity',color:'#1b43b2',deep:'#091747',glow:'#285ce3',accent:'#f5c580',short:'Blue & bronze'},
 {id:'hufflepuff',name:'Hufflepuff',symbol:'badger',trait:'Loyalty · Patience · Dedication',color:'#e1a719',deep:'#553300',glow:'#ffce27',accent:'#fff1ad',short:'Yellow & black'}];
@@ -402,7 +442,7 @@ const leanMode=params.get('lite')!=='0'&&(tvMode||params.has('lite')||/Xbox/i.te
 const sourceOrigin=location.protocol==='file:'?'*':location.origin;
 let stageWindow=null, linked=false, state={phase:'idle',house:null,name:''},timer=null,pending=null,lastSeen=0;
 let soundEnabled=false,soundBusy=false,soundHouse=null,audioRun=0;const score=$('#score'),fanfare=$('#fanfare');score.volume=.32;fanfare.volume=.95;
-const hallAudio='hall-rafters.mp3?v=22';
+const hallAudio='hall-rafters.mp3?v=23';
 function setMusicText(){for(const b of [$('#music'),$('#tvMusic')]){b.textContent=soundEnabled?'Mute sound':'Enable sound';b.classList.toggle('playing',soundEnabled)}}
 function setAudio(el,src){if(el.getAttribute('src')!==src)el.setAttribute('src',src)}
 function startHall(){audioRun++;soundHouse=null;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();setAudio(score,hallAudio);score.volume=.32;if(soundEnabled)score.play().catch(()=>{})}
@@ -413,7 +453,7 @@ async function toggleMusic(){if(soundBusy)return;soundBusy=true;try{
 function accent(houseId){if(!houses.some(h=>h.id===houseId))return;
  const run=++audioRun;soundHouse=houseId;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();score.pause();
  setAudio(score,hallAudio);score.volume=.32;
- setAudio(fanfare,'elder-reveal-'+houseId+'.mp3?v=22');fanfare.muted=false;fanfare.currentTime=0;fanfare.volume=.95;
+ setAudio(fanfare,'elder-reveal-'+houseId+'.mp3?v=23');fanfare.muted=false;fanfare.currentTime=0;fanfare.volume=.95;
  const after=()=>{if(audioRun!==run||soundHouse!==houseId||!soundEnabled)return;score.play().catch(()=>{})};
  fanfare.onended=after;fanfare.onerror=after;if(soundEnabled)fanfare.play().catch(after)
 }
@@ -492,8 +532,8 @@ function epicTick(d,t){
  }
 }
 
-function stageMarkup(el){el.innerHTML='<div class="scene"></div><div class="wash"></div><div class="color-current" aria-hidden="true"><div class="pattern-track"><div class="pattern-tile"></div><div class="pattern-tile"></div><div class="pattern-tile"></div><div class="pattern-tile"></div></div></div><div class="hall-shadow" aria-hidden="true"></div><canvas class="lightfield" aria-hidden="true"></canvas><div class="magic" aria-hidden="true"></div><div class="house-seal" aria-hidden="true"></div><div class="hue-edgefield" aria-hidden="true"><div class="edge-pool top"></div><div class="edge-pool bottom"></div><div class="hue-lane left"><div class="hue-pennant"></div><div class="hue-pennant"></div></div><div class="hue-lane right"><div class="hue-pennant"></div><div class="hue-pennant"></div></div></div><div class="spell-circle" aria-hidden="true"></div><canvas class="epic-fx" aria-hidden="true"></canvas><div class="particles" aria-hidden="true"></div><div class="edge"></div><div class="stagecopy"><div class="over"></div><svg class="crest" aria-hidden="true" viewBox="0 0 150 178"><path d="M75 7 141 26V104Q138 146 75 170 12 146 9 104V26Z" fill="var(--deep)" stroke="var(--accent)" stroke-width="4"/><path d="M75 17 131 34V102Q129 140 75 159 21 140 19 102V34Z" fill="var(--color)" stroke="var(--accent)" stroke-width="1.2"/><use class="animal" x="25" y="30" width="100" height="100" style="color:var(--accent)"/></svg><h2></h2><div class="under"></div></div>';
-const p=el.querySelector('.particles');for(let i=0;i<30;i++){const a=document.createElement('i');a.className='particle';a.style.cssText='--x:'+(Math.random()*100)+'%;--y:'+(Math.random()*100)+'%;--size:'+(1+Math.random()*3)+'px;--duration:'+(5+Math.random()*8)+'s;--delay:-'+(Math.random()*10)+'s';p.append(a)}for(let i=0;i<(leanMode?12:22);i++){let c=document.createElement('i');c.className='candle';const half=leanMode?6:11;let step=leanMode?6.3:3.55;let x=i<half?3+i*step:61+(i-half)*step;c.style.cssText='--x:'+x+'%;--y:'+(5+Math.random()*40)+'%;--duration:'+(3.5+Math.random()*6)+'s;--delay:-'+(Math.random()*7)+'s;--flicker:'+(1.1+Math.random()*1.4)+'s';p.append(c)}createEpic(el)}
+function stageMarkup(el){el.innerHTML='<div class="scene"></div><div class="wash"></div><div class="color-current" aria-hidden="true"><div class="pattern-track"><div class="pattern-tile"></div><div class="pattern-tile"></div><div class="pattern-tile"></div><div class="pattern-tile"></div></div></div><div class="hall-shadow" aria-hidden="true"></div><canvas class="lightfield" aria-hidden="true"></canvas><div class="magic" aria-hidden="true"></div><div class="hall-hue" aria-hidden="true"><div class="hall-banner g"></div><div class="hall-banner h"></div><div class="hall-banner r"></div><div class="hall-banner s"></div><div class="hall-wisp"></div></div><div class="house-seal" aria-hidden="true"></div><div class="hue-edgefield" aria-hidden="true"><div class="edge-pool top"></div><div class="edge-pool bottom"></div><div class="hue-lane left"><div class="hue-pennant"></div><div class="hue-pennant"></div></div><div class="hue-lane right"><div class="hue-pennant"></div><div class="hue-pennant"></div></div></div><div class="spell-circle" aria-hidden="true"></div><canvas class="epic-fx" aria-hidden="true"></canvas><div class="particles" aria-hidden="true"></div><div class="edge"></div><div class="stagecopy"><div class="over"></div><svg class="crest" aria-hidden="true" viewBox="0 0 150 178"><path d="M75 7 141 26V104Q138 146 75 170 12 146 9 104V26Z" fill="var(--deep)" stroke="var(--accent)" stroke-width="4"/><path d="M75 17 131 34V102Q129 140 75 159 21 140 19 102V34Z" fill="var(--color)" stroke="var(--accent)" stroke-width="1.2"/><use class="animal" x="25" y="30" width="100" height="100" style="color:var(--accent)"/></svg><h2></h2><div class="under"></div></div>';
+const p=el.querySelector('.particles');for(let i=0;i<(leanMode?10:26);i++){const a=document.createElement('i');a.className='particle';a.style.cssText='--x:'+(Math.random()*100)+'%;--y:'+(Math.random()*100)+'%;--size:'+(1+Math.random()*3)+'px;--duration:'+(5+Math.random()*8)+'s;--delay:-'+(Math.random()*10)+'s';p.append(a)}for(let i=0;i<(leanMode?12:22);i++){let c=document.createElement('i');c.className='candle';const half=leanMode?6:11;let step=leanMode?6.3:3.55;let x=i<half?3+i*step:61+(i-half)*step;c.style.cssText='--x:'+x+'%;--y:'+(5+Math.random()*40)+'%;--duration:'+(3.5+Math.random()*6)+'s;--delay:-'+(Math.random()*7)+'s;--flicker:'+(1.1+Math.random()*1.4)+'s';p.append(c)}if(!leanMode)createEpic(el)}
 function render(el,s){if(!el)return;const h=houses.find(i=>i.id===s.house),reveal=s.phase==='reveal'&&h;el.classList.toggle('revealed',!!reveal);el.dataset.house=reveal?h.id:'';el.classList.toggle('thinking',s.phase==='thinking');['color','deep','glow','accent'].forEach(k=>el.style.setProperty('--'+k,reveal?h[k]:({color:'#17110c',deep:'#0c0907',glow:'#20170d',accent:'#ffe0ad'}[k])));
 epicState(el,s,h);const over=el.querySelector('.over'),heading=el.querySelector('h2'),under=el.querySelector('.under'),animal=el.querySelector('.animal');
 if(reveal){animal.setAttribute('href','#'+h.symbol);over.textContent=s.name?s.name+' · Welcome to':'The Sorting Hat has spoken';heading.textContent=h.name+'!';under.textContent=h.trait;}
