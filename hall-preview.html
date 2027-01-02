@@ -388,6 +388,26 @@
 .performance-mode .stage:not(.revealed) .candle:before{width:.85cqh;height:1.38cqh}
 @media(prefers-reduced-motion:reduce){.hall-wisp{display:none!important}.hall-banner{opacity:.86}}
 .stage[data-house="gryffindor"] .pattern-tile{background-color:#ffc02d;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 360' preserveAspectRatio='none'%3E%3Cpath fill='%23ffc02d' d='M0 0h1000v360H0z'/%3E%3Cpath fill='%23a51f16' d='M0 180L500 0 1000 180V360L500 180 0 360Z'/%3E%3C/svg%3E");background-size:100% 100%}
+
+/* The four banners cycle around the corner slots. The jumps occur only when fully transparent. */
+.hall-banner{width:14%;height:32%;animation:cornerBanners 48s linear infinite;will-change:transform,opacity}
+.hall-banner.g,.hall-banner.h,.hall-banner.r,.hall-banner.s{left:4%;right:auto;top:9%;height:32%}
+.hall-banner.g{animation-delay:0s}.hall-banner.h{animation-delay:-12s}.hall-banner.r{animation-delay:-24s}.hall-banner.s{animation-delay:-36s}
+@keyframes cornerBanners{
+ 0%,2%{transform:translate3d(0,0,0);opacity:0}
+ 6%,20%{transform:translate3d(0,0,0);opacity:.92}
+ 24.9%{transform:translate3d(0,0,0);opacity:0}
+ 25%,27%{transform:translate3d(78cqw,0,0);opacity:0}
+ 31%,45%{transform:translate3d(78cqw,0,0);opacity:.92}
+ 49.9%{transform:translate3d(78cqw,0,0);opacity:0}
+ 50%,52%{transform:translate3d(78cqw,50cqh,0);opacity:0}
+ 56%,70%{transform:translate3d(78cqw,50cqh,0);opacity:.92}
+ 74.9%{transform:translate3d(78cqw,50cqh,0);opacity:0}
+ 75%,77%{transform:translate3d(0,50cqh,0);opacity:0}
+ 81%,95%{transform:translate3d(0,50cqh,0);opacity:.92}
+ 100%{transform:translate3d(0,50cqh,0);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.hall-banner{animation:none!important;opacity:.9}.hall-banner.g{left:4%;top:9%}.hall-banner.h{left:82%;top:9%}.hall-banner.r{left:82%;top:59%}.hall-banner.s{left:4%;top:59%}}
 </style><link rel="preload" as="image" href="house-crests.webp?v=22"></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="lion" viewBox="0 0 100 100"><path fill="currentColor" d="M50 7 61 15 73 14 78 26 89 35 82 48 85 62 73 71 68 85 52 90 37 82 24 87 17 72 10 61 17 48 10 35 22 26 24 15 39 17Z"/><path fill="#271c12" d="M26 38c4-15 17-19 24-19s21 4 25 19l-3 24-11 11-11 8-11-8-11-11z"/><path fill="currentColor" d="M29 39 44 42 42 48 31 46Zm42 0-15 3 2 6 11-2ZM50 47 41 59 50 64 59 59ZM35 65 43 68 50 72 57 68 65 65 61 77 50 82 39 77Z"/></symbol>
