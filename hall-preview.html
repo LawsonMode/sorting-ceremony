@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>The Sorting Ceremony · Hall Preview</title>
+<style>
+[hidden]{display:none!important}:root{--ink:#100e0d;--panel:#1b1714;--border:#493b2b;--gold:#e9ba71;--muted:#bba995;color:#f9ead4;font-family:Georgia,'Times New Roman',serif;background:#100e0d}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ffdc9f;outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.48}h1,h2,p{margin:0}a{color:var(--gold)}
+.host{max-width:1400px;margin:auto;padding:26px 28px 32px}.mast{display:flex;align-items:center;gap:18px;justify-content:space-between;margin-bottom:24px}.kicker{font:600 12px/1.4 system-ui;text-transform:uppercase;letter-spacing:.2em;color:var(--gold)}h1{font-size:clamp(28px,4vw,44px);font-weight:normal;letter-spacing:-.035em;margin-top:7px}.sub{font:15px/1.5 system-ui;color:var(--muted);margin-top:8px}.btn{border:1px solid #8f7046;background:#37291c;border-radius:8px;padding:13px 20px;color:#fff1d6;font:600 15px system-ui;transition:background .2s}.btn:hover{background:#584023}.primary{background:linear-gradient(135deg,#edc887,#b77c36);color:#211a12;border:0;box-shadow:0 5px 24px #0006}.primary:hover{background:#ffdf9e}.status{font:13px system-ui;color:#c6b79f;display:flex;align-items:center;gap:8px;margin:9px 0}.dot{width:9px;height:9px;border-radius:100%;background:#ab8355}.connected .dot{background:#90c99d}.layout{display:grid;grid-template-columns:minmax(330px,1fr) minmax(320px,1.2fr);gap:22px}.panel{padding:22px;border:1px solid var(--border);background:linear-gradient(145deg,#201b16,#171310);border-radius:12px}.panel h2{font-size:23px;font-weight:normal;margin-bottom:8px}.label{display:block;font:600 13px system-ui;color:#d9c4a9;margin:22px 0 8px}input[type=text]{width:100%;color:#f5e2c6;background:#100d0b;border:1px solid #644a34;border-radius:7px;padding:13px 12px;font:16px system-ui}.houses{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.house{color:var(--accent);border:1px solid color-mix(in srgb,var(--accent),#201a15 42%);background:linear-gradient(145deg,var(--color),var(--deep));padding:16px 8px;text-align:center;border-radius:9px;min-height:120px;transition:transform .15s,filter .15s;box-shadow:inset 0 0 0 4px #0002}.house:hover{filter:brightness(1.18);transform:translateY(-2px)}.house:active{transform:none}.house svg{width:44px;height:44px;margin:auto;display:block}.house strong{font-size:clamp(15px,2.1vw,23px);display:block;margin-top:5px}.house small{font:12px system-ui;color:inherit;opacity:.85}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}.check{font:14px system-ui;color:#d9c4a9;display:flex;gap:8px;align-items:center;margin-top:17px}.check input{width:18px;height:18px;accent-color:#d3a361}.previewwrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #6f5439;border-radius:9px;background:#080604;margin:16px 0}.stage{height:100%;width:100%;position:relative;overflow:hidden;background:#100e0c;isolation:isolate;container-type:size}.scene,.wash{position:absolute;inset:0;transition:opacity 1.2s,background 1.2s}.scene{background:center center / cover no-repeat url('hall.png');z-index:-4}.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,transparent 35%,transparent 68%,#0009)}.wash{z-index:-3;opacity:0;background:radial-gradient(ellipse at 50% 48%,var(--deep,#100d0b) 9%,var(--color,#100d0b) 60%,var(--glow,#100d0b) 100%)}.stage.revealed .scene{opacity:.17;filter:grayscale(1)}.stage.revealed .wash{opacity:.96}.edge{position:absolute;inset:2.1%;border:1px solid #dec18a65;pointer-events:none;z-index:1}.edge:before,.edge:after{content:"";position:absolute;width:8%;height:14%;border-color:#e5bf78;border-style:solid;border-width:0}.edge:before{top:0;left:0;border-left-width:2px;border-top-width:2px}.edge:after{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}.stage.revealed .edge{border-color:color-mix(in srgb,var(--accent),transparent 40%)}.stagecopy{position:absolute;inset:0;text-align:center;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:2cqh;padding:5cqh 6cqw}.stage:not(.revealed) .stagecopy{justify-content:flex-start;padding-top:6cqh}.stage .over{font:600 clamp(8px,1.7cqw,24px)/1.3 system-ui;letter-spacing:.28em;text-transform:uppercase;color:#ffdc99;text-shadow:0 2px 16px #000}.stage h2{font-weight:normal;font-size:clamp(18px,5.5cqw,100px);letter-spacing:-.015em;color:#fff0c8;text-shadow:0 3px 18px #000;line-height:1.06;margin:0}.stage .under{position:absolute;bottom:6cqh;font-size:clamp(9px,2cqw,31px);font-style:italic;max-width:90%;color:#ffe6b9;text-shadow:0 3px 10px #000}.stage .crest{display:none;width:min(24cqh,18cqw);height:min(28cqh,21cqw);filter:drop-shadow(0 8px 30px #0008)}.stage.revealed .crest{display:block;animation:rise 1.15s cubic-bezier(.18,.68,.2,1) both}.stage.revealed .over{color:var(--accent);font-size:clamp(9px,1.9cqw,26px);text-shadow:0 2px 10px #000a}.stage.revealed h2{font-size:clamp(23px,8.15cqw,142px);color:var(--accent);text-shadow:0 3px 0 #0007,0 0 36px #0005;animation:rise 1.2s .12s both}.stage.revealed .under{position:static;color:var(--accent);font-style:normal;font-size:clamp(10px,2.1cqw,34px);letter-spacing:.15em;text-shadow:0 2px 10px #0009;animation:rise 1.3s .2s both}.particles{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.particle{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:100%;background:#ffe3a5;box-shadow:0 0 12px 2px #f5b35d80;opacity:0;animation:drift var(--duration) var(--delay) infinite ease-in-out}.stage.revealed .particle{background:var(--accent);box-shadow:0 0 12px 2px var(--accent)}.stage.thinking .scene{animation:ponder 3s ease-in-out both}.stage.thinking .over{animation:breathe 2s infinite}.stage.thinking .under{color:#f3ca84}.stage.thinking .edge{box-shadow:inset 0 0 60px #edb83d44}.fullscreenHint{position:fixed;bottom:15px;right:15px;font:600 13px system-ui;z-index:10;background:#100b07b0;color:#ffe1a5;border:1px solid #b59461;padding:10px;border-radius:5px;opacity:0;transition:opacity .25s}.fullscreenHint:hover,.fullscreenHint:focus-visible,body:hover .fullscreenHint{opacity:1}.on-stage .host{display:none}.on-stage #audience{position:fixed;inset:0}.on-stage{overflow:hidden}.setup{font:14px/1.65 system-ui;color:var(--muted);margin-top:18px}.setup strong{color:#f0d4a4}.key{font:12px system-ui;color:#bea98b}.key kbd{padding:2px 5px;background:#443629;border-radius:4px;color:#f5dcb6}.alert{font:14px system-ui;color:#f4ba73;min-height:1.4em}.stage .wait{display:none}.readout{font:14px system-ui;color:#e2c4a0;margin-top:12px}#headline{overflow-wrap:anywhere;max-width:100%}
+@keyframes drift{0%{opacity:0;transform:translateY(25px)}40%{opacity:.65}100%{opacity:0;transform:translate(12px,-90px)}}@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes ponder{0%{transform:scale(1)}100%{transform:scale(1.065)}}@keyframes breathe{50%{opacity:.57}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:850px){.host{padding:18px 14px}.layout{grid-template-columns:1fr}.mast{align-items:start;flex-direction:column}.panel{padding:17px}.house{min-height:112px}.previewwrap{margin-top:10px}}
+
+/* Live cinematic movement. The Hue receives broad, slowly changing areas of color, not strobing flashes. */
+.stage .scene{animation:hallFloat 30s ease-in-out infinite alternate;transform-origin:50% 57%}
+.stage.thinking .scene{animation:ponder 3s ease-in-out both}
+.magic{position:absolute;inset:0;pointer-events:none;z-index:-2;overflow:hidden}
+.magic::before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg,transparent 0deg 55deg,#cda34a22 78deg,transparent 100deg 170deg,#85a9ee18 200deg,transparent 222deg 290deg,#efc46e18 320deg,transparent 350deg);animation:wheel 24s linear infinite;mix-blend-mode:screen}
+.magic::after{content:"";position:absolute;left:50%;top:57%;width:52cqh;height:52cqh;border-radius:50%;border:1px solid #ffcf7433;box-shadow:0 0 30px #ffb35029,inset 0 0 25px #ffb35022;transform:translate(-50%,-50%) scale(.65);opacity:0}
+.stage.thinking .magic::after{animation:spellRing 3s ease-out both;border:3px solid #fdd89280}
+.stage.thinking .magic::before{background:conic-gradient(from 0deg,transparent 0 30deg,#e3ac4c70 60deg,transparent 80deg 160deg,#e7b86580 190deg,transparent 235deg 295deg,#d9ae6750 325deg,transparent 360deg);animation:wheel 3s linear infinite}
+.stage.revealed .magic::before{background:conic-gradient(from 0deg,transparent 0 55deg,var(--accent) 80deg,transparent 110deg 175deg,var(--accent) 200deg,transparent 225deg 295deg,var(--accent) 320deg,transparent 345deg);opacity:.15;animation:wheel 15s linear infinite}
+.stage.revealed .wash{animation:housePulse 8s ease-in-out infinite alternate}
+.stage.revealed .crest{animation:rise 1.15s cubic-bezier(.18,.68,.2,1) both,crestGlow 5s 1.2s ease-in-out infinite alternate}
+.candle{position:absolute;left:var(--x);top:var(--y);height:2.7cqh;width:.40cqh;opacity:.8;background:linear-gradient(#e0ae76,#825532);border-radius:5px;box-shadow:0 0 9px #b6865340;animation:candleFloat var(--duration) var(--delay) ease-in-out infinite alternate}
+.candle:before{content:"";position:absolute;width:.58cqh;height:1cqh;left:50%;top:-.7cqh;transform:translateX(-50%);background:radial-gradient(ellipse at center,#fffddd 16%,#ffd58c 50%,#ef8b23 75%,transparent 80%);border-radius:60% 40% 45% 55%;box-shadow:0 0 14px 4px #ffb95766;animation:flame 2.2s ease-in-out infinite alternate}
+.stage.revealed .candle{opacity:.15}
+.sound-control{position:fixed;bottom:15px;left:15px;font:600 14px system-ui;z-index:12;background:#100b07d0;color:#ffe1a5;border:1px solid #b59461;padding:10px;border-radius:6px}.sound-control.playing{opacity:.2}.sound-control:hover,.sound-control:focus-visible{opacity:1}.gamepad-note{font:14px/1.5 system-ui;color:#bba995;margin-top:10px}
+.pad{padding:3px 7px;border-radius:50%;display:inline-block;font:800 13px system-ui;margin-right:4px}
+.pad.a{background:#218849;color:white}.pad.b{background:#b72a34;color:white}.pad.x{background:#245bbf;color:white}.pad.y{background:#edc13a;color:#312100}
+@keyframes hallFloat{from{transform:scale(1.012) translateX(-.15%)}to{transform:scale(1.035) translateX(.15%)}}
+@keyframes wheel{to{transform:rotate(360deg)}}@keyframes spellRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}20%{opacity:1}85%{opacity:.68}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
+@keyframes housePulse{from{filter:brightness(.91)}to{filter:brightness(1.13)}}@keyframes crestGlow{from{filter:drop-shadow(0 5px 20px #0009)}to{filter:drop-shadow(0 5px 28px var(--accent))}}
+@keyframes candleFloat{from{transform:translateY(-6px) rotate(-2deg)}to{transform:translateY(12px) rotate(2deg)}}@keyframes flame{from{opacity:.76;scale:.88 1}to{opacity:1;scale:1.08 1.15}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Level 11: cinematic, broad color changes made for HDMI light sampling. */
+.stage{--cinema:#ffdca0;--lightglow:#ffc36f}
+.stage .scene{animation:hallBreathe 19s ease-in-out infinite alternate;filter:brightness(1.02) saturate(1.09)}
+.stage.thinking .scene{animation:hatApproach 3s cubic-bezier(.22,.56,.38,1) both;filter:brightness(.78) saturate(1.22)}
+.stage.revealed .scene{opacity:.47;filter:grayscale(.8) brightness(.9)}
+.stage.revealed .wash{opacity:.91;background:radial-gradient(ellipse at 50% 47%,var(--deep) 0%,var(--color) 37%,var(--glow) 80%,var(--color) 100%);animation:fullColorWash 6s ease-in-out infinite alternate}
+.stage.revealed .edge{border-color:var(--accent);box-shadow:inset 0 0 55px color-mix(in srgb,var(--accent),transparent 82%),0 0 10px color-mix(in srgb,var(--accent),transparent 52%)}
+.hall-shadow,.lightfield,.epic-fx,.color-current,.house-seal,.spell-circle{position:absolute;inset:0;pointer-events:none}
+.hall-shadow{z-index:-2;background:linear-gradient(105deg,transparent 6%,#03030655 16%,transparent 34%,#03030366 49%,transparent 63%,#01010277 81%,transparent 96%);filter:blur(16px);animation:shadowWalk 13s ease-in-out infinite alternate;mix-blend-mode:multiply}
+.lightfield{z-index:-1;width:100%;height:100%;opacity:1;mix-blend-mode:screen}
+.stage.revealed .hall-shadow,.stage.revealed .lightfield{opacity:0;transition:opacity 1.2s}
+.epic-fx{z-index:2;width:100%;height:100%;pointer-events:none}
+.stagecopy{z-index:3}
+.color-current{z-index:-2;opacity:0;background:radial-gradient(ellipse at 8% 40%,var(--color) 0,transparent 63%),radial-gradient(ellipse at 92% 65%,var(--glow) 0,transparent 58%),radial-gradient(ellipse at 82% 9%,color-mix(in srgb,var(--accent),transparent 34%) 0,transparent 40%);transform:scale(1.15);animation:colorCurrent 8s ease-in-out infinite alternate;transition:opacity 1.2s}
+.stage.revealed .color-current{opacity:.6;mix-blend-mode:screen}
+.house-seal{z-index:-1;inset:50% auto auto 50%;width:67cqh;height:67cqh;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--accent);opacity:0;transition:opacity 1.2s;box-shadow:0 0 18px color-mix(in srgb,var(--accent),transparent 70%),inset 0 0 18px color-mix(in srgb,var(--accent),transparent 80%)}
+.house-seal:before,.house-seal:after{content:"";position:absolute;inset:4%;border-radius:50%;border:1px dashed var(--accent);opacity:.56}
+.house-seal:after{inset:9%;border:1px solid var(--accent);background:repeating-conic-gradient(from 12deg,transparent 0deg 12deg,color-mix(in srgb,var(--accent),transparent 78%) 12deg 12.6deg,transparent 12.6deg 30deg);mask:radial-gradient(transparent 66%,#000 67%)}
+.stage.revealed .house-seal{opacity:.38;animation:sealTurn 28s linear infinite}
+.spell-circle{inset:58% auto auto 50%;width:47cqh;height:47cqh;border:2px solid #ffdc9999;box-shadow:0 0 18px #e5ab5f88,inset 0 0 25px #edb96d50;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.3);z-index:1}
+.spell-circle:before,.spell-circle:after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed #ffd9a4;box-shadow:0 0 14px #ffa91f77}
+.spell-circle:after{inset:17%;border:1px solid #ffe2a8;transform:rotate(45deg);background:repeating-conic-gradient(transparent 0deg 21deg,#ffe0a44c 21deg 22deg,transparent 22deg 45deg);mask:radial-gradient(transparent 66%,#000 67%)}
+.stage.thinking .spell-circle{animation:spellSummon 3s ease-out both}
+.stage.thinking .magic::before{opacity:.85}
+.stage.revealed .crest{width:min(31cqh,22cqw);height:min(34cqh,24cqw);animation:epicCrest 1.25s cubic-bezier(.12,.72,.18,1) both,crestGlow 5s 1.25s ease-in-out infinite alternate;filter:drop-shadow(0 0 26px var(--accent))}
+.stage.revealed h2{animation:epicTitle 1.45s .08s both;font-size:clamp(23px,8.3cqw,150px);letter-spacing:-.035em}
+.stage.revealed .under{animation:epicTitle 1.4s .2s both;font-weight:600}
+.stage .candle{height:3.6cqh;width:.55cqh;opacity:.96;animation:candleFloat var(--duration) var(--delay) ease-in-out infinite alternate;box-shadow:0 0 8px #e5af6f44}
+.stage .candle:before{width:.83cqh;height:1.38cqh;top:-1cqh;background:radial-gradient(ellipse at 50% 68%,#ffffe8 10%,#ffe4a1 38%,#fdb04f 69%,#e4790010 88%);box-shadow:0 0 21px 8px #ffc36855;animation:flameAlive var(--flicker) var(--delay) ease-in-out infinite alternate}
+.stage .candle:after{content:"";position:absolute;inset:-3.6cqh -3cqh 1cqh;border-radius:50%;background:radial-gradient(#fbca7244,transparent 70%);animation:flameAlive calc(var(--flicker)*2) var(--delay) ease-in-out infinite alternate}
+.stage.revealed .candle{opacity:0;transition:opacity 1s}
+@keyframes hallBreathe{from{transform:scale(1.025) translate(-.3%,.2%)}to{transform:scale(1.075) translate(.65%,-.45%)}}
+@keyframes hatApproach{0%{transform:scale(1.03)}100%{transform:scale(1.135) translate(0,-1.15%)}}
+@keyframes shadowWalk{0%{transform:translateX(-4%) skewX(-2deg);opacity:.46}100%{transform:translateX(4%) skewX(2deg);opacity:.81}}
+@keyframes fullColorWash{0%{filter:brightness(.90) saturate(1.05);transform:scale(1.035)}100%{filter:brightness(1.16) saturate(1.25);transform:scale(1.13)}}
+@keyframes colorCurrent{0%{transform:translate(-6%,-2%) rotate(-7deg) scale(1.25)}100%{transform:translate(5%,2%) rotate(7deg) scale(1.18)}}
+@keyframes sealTurn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spellSummon{0%{opacity:0;transform:translate(-50%,-50%) scale(.22) rotate(-50deg)}20%{opacity:1}80%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.74) rotate(85deg)}}
+@keyframes epicCrest{0%{opacity:0;transform:translateY(30px) scale(.45) rotate(-8deg)}68%{opacity:1;transform:translateY(-5px) scale(1.07) rotate(1deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes epicTitle{0%{opacity:0;transform:translateY(18px) scale(.88);filter:blur(6px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes flameAlive{0%{transform:translateX(-50%) rotate(-4deg) scale(.85,.93);opacity:.84}45%{transform:translateX(-50%) rotate(3deg) scale(1.12,1.16);opacity:1}100%{transform:translateX(-50%) rotate(-2deg) scale(.92,1.06);opacity:.91}}
+@media(prefers-reduced-motion:reduce){.stage .scene,.stage.thinking .scene,.stage.revealed .wash,.stage.revealed .crest,.stage.revealed h2,.stage.revealed .under,.stage.revealed .house-seal,.stage.thinking .spell-circle{animation:none!important;transform:none!important}.hall-shadow,.color-current,.epic-fx,.spell-circle{display:none}.house-seal{display:none}}
+
+
+/* Strong, simultaneous light and dark zones for the room's Hue Entertainment layout.
+   Bright fields flow across the screen slowly; no rapid full-field flashes. */
+.stage.revealed .wash{background:radial-gradient(ellipse at 50% 51%,var(--deep) 4%,var(--deep) 19%,var(--color) 54%,var(--glow) 88%,var(--color) 100%);opacity:.97;animation:fullColorWash 6.5s ease-in-out infinite alternate}
+.stage.revealed .color-current{opacity:.92;mix-blend-mode:normal;transform:none;
+ background:
+ radial-gradient(ellipse at 50% 50%,var(--deep) 5%,color-mix(in srgb,var(--deep),transparent 14%) 25%,transparent 64%),
+ linear-gradient(112deg,var(--deep) 0%,var(--deep) 10%,var(--color) 19%,var(--glow) 29%,var(--color) 38%,var(--deep) 46%,var(--deep) 53%,var(--color) 63%,var(--glow) 73%,color-mix(in srgb,var(--accent),var(--color) 48%) 80%,var(--color) 88%,var(--deep) 100%);
+ background-size:100% 100%,172% 125%;background-position:center,0% 50%;animation:hueTraverse 8s ease-in-out infinite alternate}
+.stage.revealed .color-current::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--deep) 0%,transparent 23%,transparent 77%,color-mix(in srgb,var(--deep),transparent 18%) 100%);opacity:.5;animation:shadowDepth 7s ease-in-out infinite alternate}
+.stage.revealed .magic::before{opacity:.21}
+@keyframes hueTraverse{from{background-position:center,0% 48%}to{background-position:center,100% 52%}}
+@keyframes shadowDepth{from{opacity:.36}to{opacity:.64}}
+@media(prefers-reduced-motion:reduce){.stage.revealed .color-current{animation:none!important;background-position:center,42% 50%}.stage.revealed .color-current::after{animation:none!important}}
+
+
+/* Every house has its own moving lighting geometry; all retain broad zones instead of rapid flashes. */
+.stage.revealed .color-current{
+ --centerShade:radial-gradient(ellipse at 50% 52%,var(--deep) 0%,color-mix(in srgb,var(--deep),transparent 14%) 23%,transparent 63%);
+ --stripe:var(--deep) 0%,var(--deep) 9%,var(--color) 14%,var(--glow) 22%,color-mix(in srgb,var(--accent),var(--glow) 64%) 25%,var(--glow) 28%,var(--color) 35%,var(--deep) 42%,var(--deep) 46%;
+}
+.stage[data-house="gryffindor"].revealed .color-current{
+ background-image:var(--centerShade),repeating-linear-gradient(135deg,var(--stripe)),repeating-linear-gradient(225deg,var(--stripe));
+ background-size:100% 100%,50.15% 150%,50.15% 150%;background-repeat:no-repeat;
+ animation:braveryChevron 6.5s ease-in-out infinite alternate
+}
+.stage[data-house="slytherin"].revealed .color-current{
+ background-image:var(--centerShade),repeating-linear-gradient(45deg,var(--stripe)),repeating-linear-gradient(315deg,var(--stripe));
+ background-size:100% 100%,50.15% 150%,50.15% 150%;background-repeat:no-repeat;
+ animation:ambitionChevron 8.5s ease-in-out infinite alternate
+}
+.stage[data-house="ravenclaw"].revealed .color-current{
+ background-image:var(--centerShade),repeating-linear-gradient(90deg,var(--deep) 0%,var(--deep) 6%,var(--color) 10%,var(--glow) 16%,color-mix(in srgb,var(--accent),var(--glow) 35%) 18%,var(--glow) 20%,var(--color) 23%,var(--deep) 27%);
+ background-size:100% 100%,144% 100%;background-repeat:no-repeat;animation:wisdomColumns 9.5s ease-in-out infinite alternate
+}
+.stage[data-house="hufflepuff"].revealed .color-current{
+ background-image:var(--centerShade),
+ repeating-linear-gradient(45deg,transparent 0%,transparent 24%,#211808 25%,#372502 32%,transparent 33%,transparent 50%),
+ repeating-linear-gradient(135deg,var(--deep) 0%,var(--deep) 8%,#9b5704 9%,var(--color) 13%,var(--glow) 22%,var(--color) 29%,#9f6106 34%,var(--deep) 37%,var(--deep) 43%);
+ background-size:100% 100%,160% 160%,160% 160%;background-repeat:no-repeat;animation:loyaltyDiamond 11s ease-in-out infinite alternate
+}
+@keyframes braveryChevron{from{background-position:center,left 0%,right 0%}to{background-position:center,left 100%,right 100%}}
+@keyframes ambitionChevron{from{background-position:center,left 100%,right 100%}to{background-position:center,left 0%,right 0%}}
+@keyframes wisdomColumns{from{background-position:center,0% 50%}to{background-position:center,100% 50%}}
+@keyframes loyaltyDiamond{from{background-position:center,10% 12%,90% 10%}to{background-position:center,90% 88%,10% 90%}}
+@media(prefers-reduced-motion:reduce){.stage.revealed .color-current{animation:none!important}.stage[data-house="gryffindor"].revealed .color-current,.stage[data-house="slytherin"].revealed .color-current{background-position:center,left 50%,right 50%}.stage[data-house="ravenclaw"].revealed .color-current{background-position:center,50% 50%}.stage[data-house="hufflepuff"].revealed .color-current{background-position:center,50% 50%,50% 50%}}
+
+
+/* Slytherin: an animated black and emerald checkerboard, with the broad cells
+   remaining large enough for independent Hue sampling zones. */
+.stage[data-house="slytherin"].revealed .color-current{
+ --tile:min(45cqw,58cqh);
+ background-image:radial-gradient(ellipse at 50% 52%,#00180fc7 0%,#00180f8c 21%,transparent 65%),conic-gradient(from 90deg,#020904 0deg 90deg,#139e57 90deg 180deg,#020904 180deg 270deg,#065b35 270deg 360deg);
+ background-size:100% 100%,var(--tile) var(--tile);background-repeat:no-repeat,repeat;
+ background-position:center,0 0;animation:serpentChecker 9s ease-in-out infinite alternate
+}
+@keyframes serpentChecker{from{background-position:center,0 0}to{background-position:center,var(--tile) var(--tile)}}
+@media(prefers-reduced-motion:reduce){.stage[data-house="slytherin"].revealed .color-current{animation:none!important;background-position:center,0 0}}
+
+
+/* Final lighting palette: saturated primaries against truly dark black zones. */
+.stage.revealed .color-current{opacity:.99;--centerShade:radial-gradient(ellipse at 50% 51%,#000c 0%,#0009 19%,transparent 64%);}
+.stage.revealed .color-current::after{opacity:.27;animation:shadowBlack 8s ease-in-out infinite alternate;background:linear-gradient(0deg,#000 0%,transparent 19%,transparent 82%,#000 100%)}
+.stage.revealed .magic::before{opacity:.08}
+.stage[data-house="gryffindor"].revealed .color-current{
+ --stripe:#030305 0%,#030305 10%,#2a0105 11%,#c50317 16%,#ff2537 23%,#e10018 29%,#a40311 34%,#030305 40%,#030305 46%;
+}
+.stage[data-house="slytherin"].revealed .color-current{
+ background-image:var(--centerShade),conic-gradient(from 90deg,#020805 0deg 90deg,#00c85a 90deg 180deg,#010503 180deg 270deg,#009c42 270deg 360deg);
+}
+.stage[data-house="ravenclaw"].revealed .color-current{
+ background-image:var(--centerShade),repeating-linear-gradient(90deg,#020305 0%,#020305 7%,#081a5e 8%,#073de2 12%,#1966ff 16%,#0649ff 20%,#0029aa 23%,#020305 27%);
+}
+.stage[data-house="hufflepuff"].revealed .color-current{
+ --tile:min(43cqw,60cqh);
+ background-image:var(--centerShade),linear-gradient(135deg,#030302 25%,transparent 25%),linear-gradient(225deg,#030302 25%,transparent 25%),linear-gradient(45deg,#030302 25%,transparent 25%),linear-gradient(315deg,#030302 25%,#ffcc00 25%);
+ background-size:100% 100%,var(--tile) var(--tile),var(--tile) var(--tile),var(--tile) var(--tile),var(--tile) var(--tile);
+ background-repeat:no-repeat,repeat,repeat,repeat,repeat;
+ animation:goldenDiamonds 11s ease-in-out infinite alternate;
+}
+@keyframes goldenDiamonds{from{background-position:center,0 0,0 0,0 0,0 0}to{background-position:center,var(--tile) var(--tile),var(--tile) var(--tile),var(--tile) var(--tile),var(--tile) var(--tile)}}
+@keyframes shadowBlack{from{opacity:.22}to{opacity:.39}}
+@media(prefers-reduced-motion:reduce){.stage.revealed .color-current::after{animation:none!important}.stage[data-house="hufflepuff"].revealed .color-current{animation:none!important;background-position:center,0 0,0 0,0 0,0 0}}
+
+
+.pointer-launch{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:12;background:#120e0bbb;color:#ffe5b0;border:1px solid #9a7746;border-radius:6px;padding:9px 14px;font:600 14px system-ui;opacity:.75}
+.pointer-launch:hover,.pointer-launch:focus-visible{opacity:1}
+.pointer-panel{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);z-index:15;width:min(90vw,920px);padding:13px;background:#140f0df0;border:1px solid #997b4c;border-radius:11px;box-shadow:0 15px 30px #0008;text-align:center}
+.pointer-panel .selector-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pointer-panel button{font:700 clamp(10px,1.65vw,19px) system-ui;border:1px solid #fff7;border-radius:6px;color:#fff;padding:13px 8px;min-height:44px}
+.pointer-panel button:hover,.pointer-panel button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pointer-panel p{font:13px system-ui;color:#e7ceb0;margin:0 0 10px}.pointer-panel .small-row{display:flex;gap:10px;justify-content:center;margin-top:10px}.pointer-panel .small-row button{font-size:13px;padding:8px 14px;min-height:36px;background:#412d1a}
+@media(max-width:550px){.pointer-panel .selector-row{grid-template-columns:repeat(2,1fr)}}
+
+
+/* The rectangular rotating glimmer is removed. The circular seal and sparks remain. */
+.stage .magic::before,.stage.thinking .magic::before,.stage.revealed .magic::before{display:none!important;animation:none!important}
+.stage .magic{mix-blend-mode:normal}
+.performance-mode .stage .scene{filter:none;animation:hallBreathe 24s ease-in-out infinite alternate;will-change:transform}
+.performance-mode .stage.thinking .scene{filter:none;animation:hatApproach 3s ease-in-out both}
+.performance-mode .stage.revealed .scene{filter:none;opacity:.12;animation:none}
+.performance-mode .lightfield{display:none}
+.performance-mode .hall-shadow{filter:none;mix-blend-mode:normal;animation:shadowWalk 15s ease-in-out infinite alternate}
+.performance-mode .stage .candle{box-shadow:none;will-change:transform}
+.performance-mode .stage .candle:before{box-shadow:0 0 7px 3px #ffb95077}
+.performance-mode .stage .candle:after{display:none}
+.performance-mode .stage .particle{box-shadow:0 0 4px #ffdb99;animation-duration:10s}
+.performance-mode .stage.revealed .wash{animation:none;filter:none;transform:none;opacity:.97}
+.performance-mode .stage.revealed .house-seal{animation:none;transform:translate(-50%,-50%);opacity:.28;box-shadow:none}
+.performance-mode .stage.revealed .crest{filter:drop-shadow(0 2px 12px #0007);animation:epicCrest 1.15s ease-out both}
+.performance-mode .stage.revealed h2,.performance-mode .stage.revealed .under{animation:liteTitle 1.2s ease-out both}
+.performance-mode .stage.revealed .color-current{inset:-12%;will-change:transform;opacity:1;mix-blend-mode:normal;animation:liteVertical 8s ease-in-out infinite alternate}
+.performance-mode .stage.revealed .color-current::after{animation:none;opacity:.17}
+.performance-mode .stage[data-house="gryffindor"].revealed .color-current{background-position:center,left 50%,right 50%;animation:liteVertical 7s ease-in-out infinite alternate}
+.performance-mode .stage[data-house="slytherin"].revealed .color-current{background-position:center,0 0;animation:liteDiagonal 9s ease-in-out infinite alternate}
+.performance-mode .stage[data-house="ravenclaw"].revealed .color-current{background-position:center,45% 50%;animation:liteHorizontal 9.5s ease-in-out infinite alternate}
+.performance-mode .stage[data-house="hufflepuff"].revealed .color-current{background-position:center,0 0,0 0,0 0,0 0;animation:liteDiagonal 11s ease-in-out infinite alternate}
+@keyframes liteTitle{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes liteVertical{from{transform:translateY(-8%)}to{transform:translateY(8%)}}
+@keyframes liteHorizontal{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+@keyframes liteDiagonal{from{transform:translate(-8%,-8%)}to{transform:translate(8%,8%)}}
+@media(prefers-reduced-motion:reduce){.performance-mode .stage .scene,.performance-mode .stage .color-current,.performance-mode .stage.revealed .crest,.performance-mode .stage.revealed h2,.performance-mode .stage.revealed .under{animation:none!important;transform:none!important}}
+
+
+/* Faster travel of the large lighting panels, without increasing particle count or FPS. */
+.stage[data-house="gryffindor"].revealed .color-current{animation-duration:3.8s}
+.stage[data-house="slytherin"].revealed .color-current{animation-duration:4.3s}
+.stage[data-house="ravenclaw"].revealed .color-current{animation-duration:4.7s}
+.stage[data-house="hufflepuff"].revealed .color-current{animation-duration:5.1s}
+.performance-mode .stage[data-house="gryffindor"].revealed .color-current{animation-duration:3.6s}
+.performance-mode .stage[data-house="slytherin"].revealed .color-current{animation-duration:4.0s}
+.performance-mode .stage[data-house="ravenclaw"].revealed .color-current{animation-duration:4.4s}
+.performance-mode .stage[data-house="hufflepuff"].revealed .color-current{animation-duration:4.8s}
+
+
+/* Infinity pennant lanes: cropped, composited colored surfaces move through
+   perspective at the screen perimeter. The center composition stays clear. */
+.hue-edgefield{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:0;transition:opacity .8s ease;--edgeColor:#b70f21;--edgeHot:#ff2637;--edgePattern:linear-gradient(135deg,#040404 16%,var(--edgeColor) 18%,var(--edgeHot) 40%,#030303 42%,#030303 60%,var(--edgeColor) 62%,var(--edgeHot) 85%,#030303 87%)}
+.stage.revealed .hue-edgefield{opacity:1}
+.stage[data-house="gryffindor"] .hue-edgefield{--edgeColor:#c70018;--edgeHot:#ff3043;--edgePattern:repeating-linear-gradient(140deg,#030303 0 15%,#c80318 15% 23%,#ff2540 24% 37%,#ce001c 38% 43%,#030303 44% 56%)}
+.stage[data-house="slytherin"] .hue-edgefield{--edgeColor:#009e42;--edgeHot:#13ed78;--edgePattern:conic-gradient(from 90deg,#020804 0deg 90deg,#13dd66 90deg 180deg,#020804 180deg 270deg,#009d3e 270deg 360deg)}
+.stage[data-house="ravenclaw"] .hue-edgefield{--edgeColor:#0349ee;--edgeHot:#367eff;--edgePattern:repeating-linear-gradient(90deg,#020308 0 13%,#0b3ad7 14% 23%,#3077ff 24% 36%,#0746fc 37% 42%,#020308 43% 55%)}
+.stage[data-house="hufflepuff"] .hue-edgefield{--edgeColor:#ffc400;--edgeHot:#fff044;--edgePattern:repeating-conic-gradient(from 45deg,#030303 0deg 90deg,#ffcc00 90deg 180deg,#030303 180deg 270deg,#ffe838 270deg 360deg)}
+.hue-lane{position:absolute;top:0;height:100%;width:34%;overflow:visible;pointer-events:none}
+.hue-lane.left{left:0}.hue-lane.right{right:0}
+.hue-pennant{position:absolute;width:85%;height:76%;top:10%;border:2px solid color-mix(in srgb,var(--edgeColor),#fff 18%);clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%);background-image:linear-gradient(0deg,#0009 0%,transparent 21%,transparent 77%,#0008 100%),var(--edgePattern);
+ background-size:100% 100%,100% 100%;background-position:center;box-shadow:inset 0 0 22px #0008;will-change:transform,opacity;opacity:0}
+.hue-lane.left .hue-pennant{left:-20%;transform-origin:100% 50%}
+.hue-lane.right .hue-pennant{right:-20%;transform-origin:0 50%}
+.stage[data-house="slytherin"] .hue-pennant,.stage[data-house="hufflepuff"] .hue-pennant{background-size:100% 100%,46% 31%}
+.stage.revealed .hue-lane.left .hue-pennant{animation:bannerRushL 5.2s var(--delay) linear infinite}
+.stage.revealed .hue-lane.right .hue-pennant{animation:bannerRushR 5.2s var(--delay) linear infinite}
+.hue-lane.left .hue-pennant:nth-child(1){--delay:0s}.hue-lane.left .hue-pennant:nth-child(2){--delay:-2.6s}
+.hue-lane.right .hue-pennant:nth-child(1){--delay:-1.3s}.hue-lane.right .hue-pennant:nth-child(2){--delay:-3.9s}
+/* Pennants grow from the distance and travel beyond the perimeter, where HDMI sync samples color. */
+@keyframes bannerRushL{
+ 0%{opacity:0;transform:translate3d(100%,-3%,0) scale(.22,.30) skewY(-12deg)}
+ 13%{opacity:.64}
+ 43%{opacity:.88;transform:translate3d(28%,-1%,0) scale(.62,.66) skewY(-8deg)}
+ 73%{opacity:.97;transform:translate3d(-22%,2%,0) scale(1.06,1.10) skewY(-4deg)}
+ 100%{opacity:0;transform:translate3d(-94%,4%,0) scale(1.50,1.43) skewY(0deg)}
+}
+@keyframes bannerRushR{
+ 0%{opacity:0;transform:translate3d(-100%,-3%,0) scale(.22,.30) skewY(12deg)}
+ 13%{opacity:.64}
+ 43%{opacity:.88;transform:translate3d(-28%,-1%,0) scale(.62,.66) skewY(8deg)}
+ 73%{opacity:.97;transform:translate3d(22%,2%,0) scale(1.06,1.10) skewY(4deg)}
+ 100%{opacity:0;transform:translate3d(94%,4%,0) scale(1.50,1.43) skewY(0deg)}
+}
+.edge-pool{position:absolute;height:27%;width:86%;left:7%;will-change:transform,opacity;opacity:0}
+.edge-pool.top{top:0;background:radial-gradient(ellipse at 25% 0%,#000 0%,#000c 21%,transparent 58%),radial-gradient(ellipse at 72% 0%,var(--edgeHot) 0%,var(--edgeColor) 26%,transparent 68%)}
+.edge-pool.bottom{bottom:0;background:radial-gradient(ellipse at 69% 100%,#000 0%,#000c 23%,transparent 66%),radial-gradient(ellipse at 22% 100%,var(--edgeHot) 0%,var(--edgeColor) 26%,transparent 65%)}
+.stage.revealed .edge-pool.top{animation:edgeSweep 4.2s ease-in-out infinite alternate}
+.stage.revealed .edge-pool.bottom{animation:edgeSweep 4.9s -1.9s ease-in-out infinite alternate-reverse}
+@keyframes edgeSweep{0%{transform:translateX(-31%);opacity:.68}100%{transform:translateX(31%);opacity:.96}}
+.performance-mode .hue-pennant{box-shadow:none;clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%)}
+@media(prefers-reduced-motion:reduce){.hue-edgefield{display:none!important}}
+
+
+/* Stark, seamless, one-direction scrolling patterns. Duplicate tiles are
+   exact repeats; animation is transform-only, without a reversing pan. */
+.stage.revealed .color-current,.performance-mode .stage.revealed .color-current{
+ inset:0!important;overflow:hidden;opacity:1;transform:none!important;background:none!important;
+ animation:none!important;will-change:auto;mix-blend-mode:normal
+}
+.stage.revealed .color-current::after{display:none!important}
+.pattern-track{position:absolute;top:0;left:0;width:100%;height:200%;display:grid;grid-template:repeat(2,1fr)/1fr;will-change:transform;backface-visibility:hidden}
+.pattern-tile{width:100%;height:100%;background-repeat:repeat;background-size:100% 50%;background-color:#000}
+.pattern-tile:nth-child(n+3){display:none}
+.stage[data-house="gryffindor"].revealed .pattern-track{animation:scrollUp 5.6s linear infinite}
+.stage[data-house="gryffindor"] .pattern-tile{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 360' preserveAspectRatio='none'%3E%3Cpath fill='%23000000' d='M0 0h1000v360H0z'/%3E%3Cpath fill='%23b61d3e' d='M0 180L500 0 1000 180V360L500 180 0 360Z'/%3E%3C/svg%3E")
+}
+.stage[data-house="ravenclaw"].revealed .pattern-track{width:200%;height:100%;grid-template:1fr/repeat(2,1fr);animation:scrollAcross 6.2s linear infinite}
+.stage[data-house="ravenclaw"] .pattern-tile{background-image:repeating-linear-gradient(90deg,#000 0% 12.5%,#1d50cc 12.5% 25%);background-size:100% 100%}
+.stage[data-house="slytherin"].revealed .pattern-track,.stage[data-house="hufflepuff"].revealed .pattern-track{width:200%;height:200%;grid-template:repeat(2,1fr)/repeat(2,1fr)}
+.stage[data-house="slytherin"] .pattern-tile,.stage[data-house="hufflepuff"] .pattern-tile{display:block;background-size:25% 50%}
+.stage[data-house="slytherin"].revealed .pattern-track{animation:scrollDiagonal 7.0s linear infinite}
+.stage[data-house="slytherin"] .pattern-tile{background-image:conic-gradient(from 90deg,#000 0deg 90deg,#00964e 90deg 180deg,#000 180deg 270deg,#00964e 270deg 360deg)}
+.stage[data-house="hufflepuff"].revealed .pattern-track{animation:scrollDiagonalOther 7.5s linear infinite}
+.stage[data-house="hufflepuff"] .pattern-tile{background-image:linear-gradient(135deg,#000 25%,transparent 25%),linear-gradient(225deg,#000 25%,transparent 25%),linear-gradient(45deg,#000 25%,transparent 25%),linear-gradient(315deg,#000 25%,#ecb32a 25%)}
+.stage.revealed .stagecopy{isolation:isolate}
+.stage.revealed .stagecopy:before{content:"";position:absolute;width:59%;height:68%;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#0008 0%,#0005 45%,transparent 72%);z-index:-1;pointer-events:none}
+.stage.revealed h2{filter:none;text-shadow:0 4px 0 #000,0 0 12px #000c,2px 0 1px #000,-2px 0 1px #000}
+.stage.revealed .over,.stage.revealed .under{text-shadow:0 2px 4px #000,0 0 10px #000,1px 1px #000,-1px -1px #000}
+.stage[data-house="gryffindor"] .hue-edgefield{--edgePattern:repeating-linear-gradient(140deg,#000 0 18%,#b61d3e 18% 38%,#000 38% 58%)}
+.stage[data-house="slytherin"] .hue-edgefield{--edgeColor:#00964e;--edgeHot:#38ff83;--edgePattern:conic-gradient(from 90deg,#000 0deg 90deg,#00964e 90deg 180deg,#000 180deg 270deg,#00964e 270deg 360deg)}
+.stage[data-house="ravenclaw"] .hue-edgefield{--edgePattern:repeating-linear-gradient(90deg,#000 0 17%,#1d50cc 17% 37%,#000 37% 55%)}
+.stage[data-house="hufflepuff"] .hue-edgefield{--edgePattern:repeating-conic-gradient(from 45deg,#000 0deg 90deg,#ecb32a 90deg 180deg,#000 180deg 270deg,#ecb32a 270deg 360deg)}
+.hue-pennant{background-image:var(--edgePattern);border-color:var(--edgeColor);box-shadow:none}
+.stage[data-house="slytherin"] .hue-pennant,.stage[data-house="hufflepuff"] .hue-pennant{background-size:46% 31%}
+.edge-pool.top{background:linear-gradient(90deg,transparent 0 8%,#000 8% 27%,var(--edgeColor) 27% 49%,var(--edgeHot) 49% 67%,#000 67% 85%,transparent 85% 100%);mask-image:linear-gradient(#000 0 24%,transparent 100%)}
+.edge-pool.bottom{background:linear-gradient(90deg,transparent 0 8%,var(--edgeHot) 8% 27%,#000 27% 49%,var(--edgeColor) 49% 67%,#000 67% 85%,transparent 85% 100%);mask-image:linear-gradient(0deg,#000 0 24%,transparent 100%)}
+.stage.revealed .edge-pool.top,.stage.revealed .edge-pool.bottom{animation:none;opacity:.43}
+@keyframes scrollUp{to{transform:translateY(-50%)}}
+@keyframes scrollAcross{to{transform:translateX(-50%)}}
+@keyframes scrollDiagonal{to{transform:translate(-50%,-50%)}}
+@keyframes scrollDiagonalOther{from{transform:translateX(-50%)}to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.stage.revealed .pattern-track{animation:none!important;transform:none!important}}
+
+
+/* v14: let the television's edges drive Hue. One massive pattern, no
+   foreground confetti, spinning seals, glowing border, or extra banners. */
+.stage.revealed .scene,.stage.revealed .wash,.stage.revealed .edge,
+.stage.revealed .hue-edgefield,.stage.revealed .house-seal,
+.stage.revealed .magic,.stage.revealed .particles,.stage.revealed .epic-fx,
+.stage.revealed .hall-shadow,.stage.revealed .lightfield,.stage.revealed .spell-circle{display:none!important}
+.stage[data-house="gryffindor"] .pattern-tile{background-size:100% 100%}
+.stage[data-house="ravenclaw"] .pattern-tile{background-image:repeating-linear-gradient(90deg,#000 0% 25%,#1d50cc 25% 50%);background-size:100% 100%}
+.stage[data-house="slytherin"] .pattern-tile{background-size:100% 100%}
+.stage[data-house="hufflepuff"] .pattern-tile{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0 0h1000v600H0z'/%3E%3Cpath fill='%23ecb32a' d='M500 0 1000 300 500 600 0 300Z'/%3E%3C/svg%3E");background-size:50% 100%}
+.stage[data-house="hufflepuff"].revealed .pattern-track{width:200%;height:100%;grid-template:1fr/repeat(2,1fr);animation:scrollAcross 8s linear infinite}
+.stage[data-house="hufflepuff"] .pattern-tile:nth-child(n+3){display:none}
+.stage.revealed .stagecopy:before{width:62%;height:78%;border-radius:0;background:#000;clip-path:polygon(8% 0,92% 0,100% 10%,100% 90%,92% 100%,8% 100%,0 90%,0 10%)}
+.stage.revealed .crest,.performance-mode .stage.revealed .crest{animation:none;filter:none}
+.stage.revealed h2,.stage.revealed .under,.performance-mode .stage.revealed h2,.performance-mode .stage.revealed .under{animation:none;filter:none}
+.stage.revealed .pattern-track{animation-duration:7s}
+@media(prefers-reduced-motion:reduce){.stage.revealed .pattern-track{animation:none!important;transform:none!important}}
+
+
+/* v16 original engraved house heraldry; a shared transparent WebP atlas
+   keeps artwork loading and rendering lightweight on Xbox. */
+.stage.revealed .crest,.performance-mode .stage.revealed .crest{
+ width:min(40cqh,28cqw);height:min(40cqh,28cqw);
+ background-image:url('house-crests.webp?v=22');background-repeat:no-repeat;background-size:200% 200%;flex:none;overflow:hidden;
+}
+.stage.revealed .crest > *{visibility:hidden}
+.stage[data-house="gryffindor"] .crest{background-position:0 0}
+.stage[data-house="slytherin"] .crest{background-position:100% 0}
+.stage[data-house="ravenclaw"] .crest{background-position:0 100%}
+.stage[data-house="hufflepuff"] .crest{background-position:100% 100%}
+
+
+/* v18: no central mask — house colors occupy the full display, with
+   only static black strokes and shadows around the type and crest. */
+.stage.revealed .stagecopy:before{content:none!important;display:none!important}
+.stage.revealed h2,.performance-mode .stage.revealed h2{
+ -webkit-text-stroke:clamp(1px,.35cqw,5px) #000;
+ paint-order:stroke fill;text-shadow:0 3px 2px #000,0 6px 12px #000b,0 0 2px #000;
+}
+.stage.revealed .over,.stage.revealed .under{
+ -webkit-text-stroke:clamp(.7px,.16cqw,2.2px) #000;paint-order:stroke fill;
+ text-shadow:0 2px 2px #000,0 4px 8px #000c,1px 0 1px #000,-1px 0 1px #000;
+}
+.stage.revealed .crest,.performance-mode .stage.revealed .crest{
+ filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 2px #000) drop-shadow(0 7px 7px #000b);
+}
+
+
+/* v22: lab-tested two-color Hue zones, without full-screen black areas.
+   The moving geometry is composited on the same repeating transform-only
+   track. Central name and original crest are still static and outlined. */
+.stage[data-house="gryffindor"] .pattern-tile{
+ background-color:#ffc02d;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 360' preserveAspectRatio='none'%3E%3Cpath fill='%23ffc02d' d='M0 0h1000v360H0z'/%3E%3Cpath fill='%23b61d3e' d='M0 180L500 0 1000 180V360L500 180 0 360Z'/%3E%3C/svg%3E");
+ background-size:100% 100%;
+}
+.stage[data-house="slytherin"] .pattern-tile{
+ background-color:#00964e;
+ background-image:conic-gradient(from 90deg,#a5e9ff 0deg 90deg,#00964e 90deg 180deg,#a5e9ff 180deg 270deg,#00964e 270deg 360deg);
+ background-size:100% 100%;
+}
+.stage[data-house="ravenclaw"] .pattern-tile{
+ background-color:#1d50cc;
+ background-image:linear-gradient(90deg,#1d50cc 0 50%,#e49134 50% 100%);
+ background-size:100% 100%;
+}
+.stage[data-house="hufflepuff"] .pattern-tile{
+ background-color:#ecb32a;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cpath fill='%23db6508' d='M0 0h1000v600H0z'/%3E%3Cpath fill='%23ecb32a' d='M500 0 1000 300 500 600 0 300Z'/%3E%3C/svg%3E");
+ background-size:50% 100%;
+}
+.stage[data-house="gryffindor"].revealed .pattern-track,
+.stage[data-house="slytherin"].revealed .pattern-track,
+.stage[data-house="ravenclaw"].revealed .pattern-track,
+.stage[data-house="hufflepuff"].revealed .pattern-track{animation-duration:6s}
+
+/* Isolated hall preview: four colored fabric banners and a single slow composited blue wisp. */
+.stage:not(.revealed) .scene:after{background:linear-gradient(#07112055 0%,transparent 35%,#07101d88 100%)}
+.stage:not(.revealed) .hall-shadow{opacity:.65;background:linear-gradient(105deg,#07112244 0%,transparent 35%,#0003 50%,transparent 65%,#0a172b44 100%)}
+.hall-hue{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;transition:opacity .7s}
+.stage.revealed .hall-hue{display:none!important}
+.hall-banner{position:absolute;top:16%;width:12.4%;height:47%;border-top:2px solid var(--trim);background:linear-gradient(90deg,#0003 0%,transparent 22%,#ffffff09 49%,transparent 71%,#0004 100%),var(--cloth);clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);box-shadow:inset 0 0 0 2px var(--trim);opacity:.86}
+.hall-banner:before{content:"";position:absolute;inset:3% 7% 14%;border:1px solid var(--trim)}
+.hall-banner:after{content:"";position:absolute;left:15%;right:15%;top:24%;aspect-ratio:1;background-image:url('house-crests.webp?v=22');background-repeat:no-repeat;background-size:200% 200%;background-position:var(--crest);opacity:.95}
+.hall-banner.g{left:3%;--cloth:#a51f16;--trim:#e2ad36;--crest:0 0}
+.hall-banner.h{left:17%;top:12%;height:39%;--cloth:#d39b19;--trim:#7a4d10;--crest:100% 100%}
+.hall-banner.r{right:17%;top:12%;height:39%;--cloth:#2046a8;--trim:#d08a38;--crest:0 100%}
+.hall-banner.s{right:3%;--cloth:#008c49;--trim:#b6d2d9;--crest:100% 0}
+.hall-wisp{position:absolute;width:44%;height:43%;top:23%;left:-48%;pointer-events:none;background:radial-gradient(ellipse at 62% 48%,#8fe3ffb8 0%,#4b99e688 18%,#235eb84d 38%,#1d409d20 54%,transparent 72%);opacity:0;animation:wispPass 24s linear infinite;will-change:transform,opacity;transform:translate3d(0,0,0)}
+@keyframes wispPass{0%,13%{transform:translate3d(0,18%,0);opacity:0}19%{opacity:.65}36%{transform:translate3d(175%,0,0);opacity:.98}54%{transform:translate3d(345%,-15%,0);opacity:.65}63%,100%{transform:translate3d(360%,-18%,0);opacity:0}}
+.stage.thinking .hall-wisp{animation:wispPass 10s linear infinite}
+.performance-mode .stage:not(.revealed) .candle{opacity:1;height:4.4cqh;width:.64cqh}
+.performance-mode .stage:not(.revealed) .candle:before{width:.85cqh;height:1.38cqh}
+@media(prefers-reduced-motion:reduce){.hall-wisp{display:none!important}.hall-banner{opacity:.86}}
+.stage[data-house="gryffindor"] .pattern-tile{background-color:#ffc02d;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 360' preserveAspectRatio='none'%3E%3Cpath fill='%23ffc02d' d='M0 0h1000v360H0z'/%3E%3Cpath fill='%23a51f16' d='M0 180L500 0 1000 180V360L500 180 0 360Z'/%3E%3C/svg%3E");background-size:100% 100%}
+</style><link rel="preload" as="image" href="house-crests.webp?v=22"></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="lion" viewBox="0 0 100 100"><path fill="currentColor" d="M50 7 61 15 73 14 78 26 89 35 82 48 85 62 73 71 68 85 52 90 37 82 24 87 17 72 10 61 17 48 10 35 22 26 24 15 39 17Z"/><path fill="#271c12" d="M26 38c4-15 17-19 24-19s21 4 25 19l-3 24-11 11-11 8-11-8-11-11z"/><path fill="currentColor" d="M29 39 44 42 42 48 31 46Zm42 0-15 3 2 6 11-2ZM50 47 41 59 50 64 59 59ZM35 65 43 68 50 72 57 68 65 65 61 77 50 82 39 77Z"/></symbol>
+<symbol id="snake" viewBox="0 0 100 100"><path d="M71 17C28 4 13 39 39 49c12 5 43-1 45 13 4 26-62 30-62 7 0-8 9-11 19-8" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M63 9 84 14 89 25 72 32 58 20Z" fill="currentColor"/><path d="m80 24 10 9 5-5m-5 5 6 2" stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round"/><circle cx="78" cy="19" r="2.8" fill="#10271f"/></symbol>
+<symbol id="eagle" viewBox="0 0 100 100"><path fill="currentColor" d="m47 22 9-8 12 3-6 8-7 5 4 15 11-14L89 8 94 31 85 46 95 41 88 61 75 70 63 64 60 73 73 86 62 83 50 94 40 83 28 86 40 72 37 64 26 70 12 61 5 41 15 46 6 31 11 8 30 31 41 45 45 31 37 28 39 22z"/><circle cx="59" cy="21" r="2" fill="#151c29"/></symbol>
+<symbol id="badger" viewBox="0 0 100 100"><path fill="currentColor" d="M19 36 14 23 19 12 32 11 39 24Q50 20 61 24L68 11 81 12 86 23 81 36 85 56 71 78 50 92 29 78 15 56Z"/><path fill="#211b13" d="M23 29 34 26 47 66 33 75 20 53ZM77 29 66 26 53 66 67 75 80 53Z"/><path fill="#211b13" d="m44 73 6 4 6-4-1 9-5 5-5-5Z"/><circle cx="33" cy="47" r="3" fill="currentColor"/><circle cx="67" cy="47" r="3" fill="currentColor"/></symbol>
+</svg>
+<div class="host" id="host">
+<header class="mast"><div><p class="kicker">Hogwarts · Host only</p><h1>The Sorting Ceremony</h1><p class="sub">Hall preview · warmer Gryffindor and cool magical lighting. You decide; the Hat announces. <a href="?tv=1&v=22" id="tvModeLink">Controller-only TV mode</a></p></div><div><button id="launch" class="btn primary">Open TV stage</button><p class="status" id="connection"><span class="dot"></span><span id="connectionText">TV window not open</span></p></div></header>
+<div class="layout">
+<section class="panel"><h2>Select a house</h2><p class="sub">Only this laptop shows the choice. Each button starts the reveal.</p><label class="label" for="name">Guest name (optional)</label><input type="text" id="name" maxlength="55" autocomplete="off" placeholder="Who is being sorted?">
+<div class="houses" id="houses"></div>
+<label class="check"><input id="suspense" type="checkbox" checked> Dramatic 3-second pause</label>
+<div class="tools"><button class="btn" id="music">Enable sound</button><button class="btn" id="reset">Reset to the Hat</button><button class="btn" id="skip" disabled>Reveal now</button></div>
+<p class="readout" aria-live="polite" id="readout">Ready for the first guest.</p><p class="alert" id="alert" role="alert"></p>
+<p class="gamepad-note"><span class="pad a">A</span> Slytherin · <span class="pad b">B</span> Gryffindor · <span class="pad x">X</span> Ravenclaw · <span class="pad y">Y</span> Hufflepuff<br>LB = reset · RB = sound &nbsp; <span id="padStatus">Gamepad ready when connected</span></p><p class="key"><kbd>1</kbd> Gryffindor &nbsp; <kbd>2</kbd> Slytherin &nbsp; <kbd>3</kbd> Ravenclaw &nbsp; <kbd>4</kbd> Hufflepuff &nbsp; <kbd>Esc</kbd> Reset</p></section>
+<section class="panel"><h2>Audience preview</h2><p class="sub">This is what everyone sees. No host controls appear on the TV.</p><div class="previewwrap"><div class="stage" id="preview"></div></div>
+<div class="setup"><strong>1.</strong> Connect laptop → Hue Sync Box → TV (or a supported extended wireless display).<br><strong>2.</strong> Press <strong>Win + P</strong> and select <strong>Extend</strong>.<br><strong>3.</strong> Open TV stage; drag the new window to your TV (or use Win + Shift + Left/Right). On the TV, press <strong>F11</strong> or double-click the scene for full screen.<br><strong>4.</strong> Start the Hue sync in Video or Game mode and try all four houses. For steady colors, choose lower intensity. Large black-and-house-color panels scroll until Reset or your next choice. Click Enable sound once for subtle hall ambience and trumpet fanfares (browser audio permission).</div></section>
+</div></div>
+<div id="audience" class="stage" hidden></div><button class="fullscreenHint" id="fullscreen" hidden>Full screen</button><button class="sound-control" id="tvMusic" hidden>Enable sound</button>
+<button class="pointer-launch" id="pointerLaunch" hidden>House controls</button>
+<div class="pointer-panel" id="pointerPanel" hidden><p>Browsing mode: point to a house and press A. The choices hide during the reveal.</p><div class="selector-row" id="pointerHouses"></div><div class="small-row"><button id="pointerReset">Reset Hat</button><button id="pointerHide">Hide controls</button></div></div><audio id="score" src="hall-rafters.mp3?v=22" loop preload="auto"></audio><audio id="fanfare" src="elder-reveal-gryffindor.mp3?v=22" preload="auto"></audio>
+<script>
+const houses=[
+{id:'gryffindor',name:'Gryffindor',symbol:'lion',trait:'Courage · Bravery · Determination',color:'#a51f16',deep:'#350c08',glow:'#cf3e25',accent:'#ffe097',short:'Scarlet & gold'},
+{id:'slytherin',name:'Slytherin',symbol:'snake',trait:'Ambition · Resourcefulness · Resolve',color:'#087448',deep:'#002c20',glow:'#12945a',accent:'#e1f4ee',short:'Emerald & silver'},
+{id:'ravenclaw',name:'Ravenclaw',symbol:'eagle',trait:'Wisdom · Wit · Creativity',color:'#1b43b2',deep:'#091747',glow:'#285ce3',accent:'#f5c580',short:'Blue & bronze'},
+{id:'hufflepuff',name:'Hufflepuff',symbol:'badger',trait:'Loyalty · Patience · Dedication',color:'#e1a719',deep:'#553300',glow:'#ffce27',accent:'#fff1ad',short:'Yellow & black'}];
+const $=s=>document.querySelector(s);
+const params=new URLSearchParams(location.search), token=params.get('stage')||Math.random().toString(36).slice(2)+Date.now().toString(36), tvMode=params.has('tv'),stageMode=params.has('stage')||tvMode;
+const leanMode=params.get('lite')!=='0'&&(tvMode||params.has('lite')||/Xbox/i.test(navigator.userAgent));if(leanMode)document.body.classList.add('performance-mode');
+const sourceOrigin=location.protocol==='file:'?'*':location.origin;
+let stageWindow=null, linked=false, state={phase:'idle',house:null,name:''},timer=null,pending=null,lastSeen=0;
+let soundEnabled=false,soundBusy=false,soundHouse=null,audioRun=0;const score=$('#score'),fanfare=$('#fanfare');score.volume=.32;fanfare.volume=.95;
+const hallAudio='hall-rafters.mp3?v=22';
+function setMusicText(){for(const b of [$('#music'),$('#tvMusic')]){b.textContent=soundEnabled?'Mute sound':'Enable sound';b.classList.toggle('playing',soundEnabled)}}
+function setAudio(el,src){if(el.getAttribute('src')!==src)el.setAttribute('src',src)}
+function startHall(){audioRun++;soundHouse=null;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();setAudio(score,hallAudio);score.volume=.32;if(soundEnabled)score.play().catch(()=>{})}
+async function toggleMusic(){if(soundBusy)return;soundBusy=true;try{
+ if(soundEnabled){audioRun++;fanfare.onended=null;fanfare.onerror=null;score.pause();fanfare.pause();soundEnabled=false}
+ else {await score.play();soundEnabled=true;const warm=audioRun;fanfare.muted=true;fanfare.play().then(()=>{if(audioRun===warm){fanfare.pause();fanfare.currentTime=0}fanfare.muted=false}).catch(()=>{fanfare.muted=false})}
+ }catch(e){soundEnabled=false}finally{setMusicText();soundBusy=false}}
+function accent(houseId){if(!houses.some(h=>h.id===houseId))return;
+ const run=++audioRun;soundHouse=houseId;fanfare.onended=null;fanfare.onerror=null;fanfare.pause();score.pause();
+ setAudio(score,hallAudio);score.volume=.32;
+ setAudio(fanfare,'elder-reveal-'+houseId+'.mp3?v=22');fanfare.muted=false;fanfare.currentTime=0;fanfare.volume=.95;
+ const after=()=>{if(audioRun!==run||soundHouse!==houseId||!soundEnabled)return;score.play().catch(()=>{})};
+ fanfare.onended=after;fanfare.onerror=after;if(soundEnabled)fanfare.play().catch(after)
+}
+$('#music').onclick=toggleMusic;$('#tvMusic').onclick=toggleMusic;
+let channel;try{channel=new BroadcastChannel('sorting-ceremony-'+token)}catch(e){}
+function msg(target,kind,value){try{target?.postMessage({app:'sorting-ceremony',token,kind,value},sourceOrigin)}catch(e){}}
+// Separate rendered effects are set up once per stage and preserve the gamepad / audio workflow.
+const epicStages=new WeakMap(),reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function createEpic(el){
+ const effect=el.querySelector('.epic-fx'), light=el.querySelector('.lightfield');
+ const ctx=effect.getContext('2d'), lctx=light.getContext('2d',{alpha:true});
+ if(!ctx||!lctx)return;
+ const data={el,effect,light,ctx,lctx,w:0,h:0,phase:'idle',key:'',stamp:0,house:null,celebration:[],sparks:[],last:0,lastDraw:0};
+ epicStages.set(el,data);
+ // Normalized points approximate the background's candle and torch sources. Light changes every frame smoothly.
+ data.lamps=[[.035,.32,1.5],[.15,.24,.7],[.19,.42,1],[.245,.18,.6],[.31,.38,.7],[.38,.15,.6],[.64,.21,.7],[.69,.38,1],[.82,.17,.65],[.90,.33,1],[.965,.31,1.5],[.1,.58,.9],[.88,.53,.9]].map((p,i)=>({x:p[0],y:p[1],power:p[2],phase:i*1.619,pulse:.7+(i%5)*.12}));
+ if(typeof ResizeObserver==='function'){const obs=new ResizeObserver(()=>resizeEpic(data));obs.observe(el)}else window.addEventListener('resize',()=>resizeEpic(data));resizeEpic(data);
+ requestAnimationFrame(t=>epicTick(data,t));
+}
+function resizeEpic(d){const r=d.el.getBoundingClientRect();if(!r.width||!r.height)return;const scale=Math.min(1,(leanMode?854:1152)/r.width,(leanMode?480:720)/r.height),w=Math.max(1,Math.round(r.width*scale)),h=Math.max(1,Math.round(r.height*scale));if(w===d.w&&h===d.h)return;d.w=w;d.h=h;for(const c of [d.effect,d.light]){c.width=w;c.height=h;}}
+function random(a,b){return a+Math.random()*(b-a)}
+function confetto(d,burst=false){
+ const w=d.w,h=d.h,hse=d.house,base=({gryffindor:'#ff2034',slytherin:'#00d464',ravenclaw:'#165dff',hufflepuff:'#ffd000'}[hse.id]),accent=hse.accent,glow=hse.glow,colors=[base,accent,glow,accent,base,'#050505',base];
+ const side=Math.random()<.5?-1:1;
+ const x=burst?(side<0?random(-.05,.12)*w:random(.88,1.05)*w):random(0,w),y=burst?random(.6,.98)*h:random(-.24,-.04)*h;
+ return {x,y,vx:burst?-side*random(.12,.62)*w:random(-.035,.035)*w,vy:burst?-random(.32,.98)*h:random(.09,.17)*h,gravity:burst?random(.21,.36)*h:random(.023,.045)*h,rot:random(0,Math.PI*2),spin:random(-4.4,4.4),w:random(.012,.034)*w,h:random(.019,.047)*h,phase:random(0,Math.PI*2),color:colors[Math.floor(Math.random()*colors.length)],shape:Math.random()<.28?'ribbon':Math.random()<.27?'diamond':'rect',age:0,life:burst?random(5.8,9.5):random(7,12)};
+}
+function sparkle(d,magic){const a=random(0,Math.PI*2),r=random(.09,.30)*Math.min(d.w,d.h);return {x:d.w*.5+Math.cos(a)*r,y:d.h*.58+Math.sin(a)*r,vx:Math.cos(a)*random(12,70),vy:Math.sin(a)*random(10,60)-random(4,15),r:random(1.7,5.2),age:0,life:random(.65,2.2),a,magic}}
+function epicState(el,s,h){
+ const d=epicStages.get(el);if(!d)return;
+ const key=s.phase+'|'+(s.house||'')+'|'+(s.revealId||'');
+ if(key===d.key)return;d.key=key;d.phase=s.phase;d.house=h||null;d.stamp=performance.now();d.celebration=[];d.sparks=[];
+
+ if(s.phase==='thinking'&&!reducedMotion.matches)for(let j=0;j<(leanMode?15:36);j++)d.sparks.push(sparkle(d,true));
+}
+function epoxyStar(ctx,x,y,r){ctx.beginPath();ctx.moveTo(x,y-r*2.6);ctx.quadraticCurveTo(x+r*.8,y-r*.45,x+r*2.6,y);ctx.quadraticCurveTo(x+r*.7,y+r*.5,x,y+r*2.6);ctx.quadraticCurveTo(x-r*.6,y+r*.5,x-r*2.6,y);ctx.quadraticCurveTo(x-r*.7,y-r*.5,x,y-r*2.6);ctx.fill()}
+function epicTick(d,t){
+ requestAnimationFrame(next=>epicTick(d,next));if(!d.w||!d.h||document.hidden)return;
+ if(t-d.lastDraw<(leanMode?41:32))return;const dt=d.last?Math.min(.075,(t-d.last)/1000):.032;d.last=t;d.lastDraw=t;
+ const {ctx,lctx,w,h}=d;const tm=t/1000;ctx.clearRect(0,0,w,h);lctx.clearRect(0,0,w,h);if(reducedMotion.matches||d.phase==='reveal')return;
+ if(d.phase!=='reveal'&&!leanMode){
+  for(const lamp of d.lamps){
+   let x=lamp.x*w+Math.sin(tm*.9+lamp.phase)*w*.004,y=lamp.y*h+Math.cos(tm*.8+lamp.phase)*h*.002;
+   let flicker=.72+.16*Math.sin(tm*2.3*lamp.pulse+lamp.phase)+.09*Math.sin(tm*4.3+lamp.phase*.6),radius=Math.min(w,h)*(.11+.055*lamp.power);
+   let g=lctx.createRadialGradient(x,y,0,x,y,radius);
+   g.addColorStop(0,'rgba(255,208,133,'+(.20*flicker*lamp.power)+')');g.addColorStop(.23,'rgba(255,157,60,'+(.12*flicker*lamp.power)+')');g.addColorStop(1,'rgba(255,122,15,0)');
+   lctx.fillStyle=g;lctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+  }
+ }
+ if(d.phase==='thinking'){
+  let elapsed=(t-d.stamp)/1000;
+  const cx=w*.5,cy=h*.59,r=Math.min(w,h)*(.19+.06*Math.sin(elapsed*.9));
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(elapsed*.85);
+  for(let j=0;j<6;j++){const a=j*Math.PI/3;ctx.beginPath();ctx.arc(0,0,r+j*2,a,a+.37+(.13*Math.sin(elapsed+j)));ctx.strokeStyle='rgba(255,218,150,.65)';ctx.lineWidth=Math.max(1,w*.002);ctx.stroke()}
+  ctx.restore();
+  if(d.sparks.length<(leanMode?30:95))for(let j=0;j<(leanMode?1:4);j++)d.sparks.push(sparkle(d,true));
+  d.sparks=d.sparks.filter(q=>q.age<q.life);for(const q of d.sparks){q.age+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;ctx.fillStyle='rgba(255,223,157,'+Math.max(0,Math.sin(Math.PI*q.age/q.life))*.95+')';epoxyStar(ctx,q.x,q.y,q.r*(.6+.4*Math.sin(q.age*5+q.a)))}
+ }
+ if(d.phase==='reveal'&&d.house){
+  const elapsed=(t-d.stamp)/1000;
+  if(!d.celebration.length&&elapsed<1){for(let j=0;j<(leanMode?70:130);j++)d.celebration.push(confetto(d,true))}
+  for(const q of d.celebration){q.age+=dt;q.vy+=q.gravity*dt;q.vx*=Math.pow(.82,dt);q.x+=(q.vx+Math.sin(q.phase+q.age*2)*w*.017)*dt;q.y+=q.vy*dt;q.rot+=q.spin*dt;
+   if(q.x<-w*.15||q.x>w*1.15||q.y>h*1.3||q.age>q.life)continue;
+   const fade=Math.min(1,(q.life-q.age)*1.25),face=Math.cos(q.phase+q.age*4.5);
+   // Keep the central name and crest legible; the TV's broad edges remain vibrant.
+   const inCenter=q.x>w*.28&&q.x<w*.72&&q.y>h*.17&&q.y<h*.82;
+   ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.rot);ctx.scale(Math.max(.14,Math.abs(face)),1);ctx.globalAlpha=fade*(inCenter?.28:.95);ctx.fillStyle=q.color;
+   if(q.shape==='ribbon'){ctx.beginPath();ctx.moveTo(-q.w/2,-q.h/2);ctx.lineTo(q.w*.45,-q.h/2);ctx.quadraticCurveTo(-q.w*.6,0,q.w*.5,q.h/2);ctx.lineTo(-q.w*.45,q.h/2);ctx.quadraticCurveTo(q.w*.1,0,-q.w/2,-q.h/2);ctx.fill()}
+   else if(q.shape==='diamond'){ctx.beginPath();ctx.moveTo(0,-q.h*.55);ctx.lineTo(q.w*.55,0);ctx.lineTo(0,q.h*.55);ctx.lineTo(-q.w*.55,0);ctx.closePath();ctx.fill()}
+   else ctx.fillRect(-q.w/2,-q.h/2,q.w,q.h);
+   ctx.fillStyle='rgba(255,255,255,.19)';if(face>.3)ctx.fillRect(-q.w/2,-q.h/2,q.w*.18,q.h*.9);ctx.restore();
+  }
+  d.celebration=d.celebration.filter(q=>q.x>-w*.15&&q.x<w*1.15&&q.y<h*1.3&&q.age<q.life);
+  const target=leanMode?(elapsed<5?88:42):(elapsed<7?150:90);
+  if(d.celebration.length<target&&Math.random()<(leanMode?.45:.8)){d.celebration.push(confetto(d,false));if(!leanMode&&d.celebration.length+1<target)d.celebration.push(confetto(d,false));}
+ }
+}
+
+function stageMarkup(el){el.innerHTML='<div class="scene"></div><div class="wash"></div><div class="color-current" aria-hidden="true"><div class="pattern-track"><div class="pattern-tile"></div><div class="pattern-tile"></div><div class="pattern-tile"></div><div class="pattern-tile"></div></div></div><div class="hall-shadow" aria-hidden="true"></div><canvas class="lightfield" aria-hidden="true"></canvas><div class="magic" aria-hidden="true"></div><div class="hall-hue" aria-hidden="true"><div class="hall-banner g"></div><div class="hall-banner h"></div><div class="hall-banner r"></div><div class="hall-banner s"></div><div class="hall-wisp"></div></div><div class="house-seal" aria-hidden="true"></div><div class="hue-edgefield" aria-hidden="true"><div class="edge-pool top"></div><div class="edge-pool bottom"></div><div class="hue-lane left"><div class="hue-pennant"></div><div class="hue-pennant"></div></div><div class="hue-lane right"><div class="hue-pennant"></div><div class="hue-pennant"></div></div></div><div class="spell-circle" aria-hidden="true"></div><canvas class="epic-fx" aria-hidden="true"></canvas><div class="particles" aria-hidden="true"></div><div class="edge"></div><div class="stagecopy"><div class="over"></div><svg class="crest" aria-hidden="true" viewBox="0 0 150 178"><path d="M75 7 141 26V104Q138 146 75 170 12 146 9 104V26Z" fill="var(--deep)" stroke="var(--accent)" stroke-width="4"/><path d="M75 17 131 34V102Q129 140 75 159 21 140 19 102V34Z" fill="var(--color)" stroke="var(--accent)" stroke-width="1.2"/><use class="animal" x="25" y="30" width="100" height="100" style="color:var(--accent)"/></svg><h2></h2><div class="under"></div></div>';
+const p=el.querySelector('.particles');for(let i=0;i<(leanMode?10:26);i++){const a=document.createElement('i');a.className='particle';a.style.cssText='--x:'+(Math.random()*100)+'%;--y:'+(Math.random()*100)+'%;--size:'+(1+Math.random()*3)+'px;--duration:'+(5+Math.random()*8)+'s;--delay:-'+(Math.random()*10)+'s';p.append(a)}for(let i=0;i<(leanMode?12:22);i++){let c=document.createElement('i');c.className='candle';const half=leanMode?6:11;let step=leanMode?6.3:3.55;let x=i<half?3+i*step:61+(i-half)*step;c.style.cssText='--x:'+x+'%;--y:'+(5+Math.random()*40)+'%;--duration:'+(3.5+Math.random()*6)+'s;--delay:-'+(Math.random()*7)+'s;--flicker:'+(1.1+Math.random()*1.4)+'s';p.append(c)}if(!leanMode)createEpic(el)}
+function render(el,s){if(!el)return;const h=houses.find(i=>i.id===s.house),reveal=s.phase==='reveal'&&h;el.classList.toggle('revealed',!!reveal);el.dataset.house=reveal?h.id:'';el.classList.toggle('thinking',s.phase==='thinking');['color','deep','glow','accent'].forEach(k=>el.style.setProperty('--'+k,reveal?h[k]:({color:'#17110c',deep:'#0c0907',glow:'#20170d',accent:'#ffe0ad'}[k])));
+epicState(el,s,h);const over=el.querySelector('.over'),heading=el.querySelector('h2'),under=el.querySelector('.under'),animal=el.querySelector('.animal');
+if(reveal){animal.setAttribute('href','#'+h.symbol);over.textContent=s.name?s.name+' · Welcome to':'The Sorting Hat has spoken';heading.textContent=h.name+'!';under.textContent=h.trait;}
+else if(s.phase==='thinking'){over.textContent=s.name||'The Sorting Hat';heading.textContent='Hmm…';under.textContent='Where shall I place you?';}
+else {over.textContent='Hogwarts School of Witchcraft & Wizardry';heading.textContent='The Sorting Ceremony';under.textContent='The Hat awaits.';}}
+function publish(){render($('#preview'),state);if(stageWindow&&!stageWindow.closed)msg(stageWindow,'state',state);channel?.postMessage({app:'sorting-ceremony',token,kind:'state',value:state});}
+function receive(data,evt){if(!data||data.app!=='sorting-ceremony'||data.token!==token)return;if(evt&&evt.origin!==location.origin&&!(location.protocol==='file:'&&evt.origin==='null'))return;
+if(stageMode){if(data.kind==='state'&&(!evt||evt.source===window.opener)){render($('#audience'),data.value);msg(window.opener,'ack');channel?.postMessage({app:'sorting-ceremony',token,kind:'ack'});}}
+else if((data.kind==='ready'||data.kind==='ack')&&(!evt||evt.source===stageWindow)){linked=true;lastSeen=Date.now();updateLink();if(data.kind==='ready'){msg(stageWindow,'state',state);channel?.postMessage({app:'sorting-ceremony',token,kind:'state',value:state});}}}
+window.addEventListener('message',e=>receive(e.data,e));if(channel)channel.onmessage=e=>receive(e.data);
+function watchGamepad(onHouse,onReset,status){
+ const last=new Map(),mapping=['slytherin','gryffindor','ravenclaw','hufflepuff'];let written='';
+ function report(msg){if(status&&msg!==written){status.textContent=msg;written=msg}}
+ function loop(){
+  let pads=[],err=null;
+  try{if(typeof navigator.getGamepads==='function')pads=Array.from(navigator.getGamepads()||[]).filter(Boolean);else if(typeof navigator.webkitGetGamepads==='function')pads=Array.from(navigator.webkitGetGamepads()||[]).filter(Boolean);else err='Gamepad API unavailable';}catch(e){err=e.name||'Gamepad access unavailable'}
+  report(err||(pads.length?'Controller connected · '+pads[0].buttons.length+' buttons':'Waiting for controller · press a face button in game controls'));
+  try{
+   for(const pad of pads){const prev=last.get(pad.index)||[],next=Array.from(pad.buttons||[],b=>typeof b==='number'?b>.55:!!b&&(b.pressed||Number(b.value)>.55));for(let i=0;i<4;i++)if(next[i]&&!prev[i])onHouse(mapping[i]);if(next[4]&&!prev[4])onReset();if(next[5]&&!prev[5])toggleMusic();last.set(pad.index,next)}
+   for(const idx of last.keys())if(!pads.some(g=>g.index===idx))last.delete(idx);
+  }catch(e){report('Controller input error: '+(e.name||'unknown'))}
+  finally{requestAnimationFrame(loop)}
+ }
+ requestAnimationFrame(loop)
+}
+function full(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.().catch(()=>{});}
+if(stageMode){
+document.body.classList.add('on-stage');$('#audience').hidden=false;$('#fullscreen').hidden=false;stageMarkup($('#audience'));render($('#audience'),state);$('#audience').ondblclick=full;$('#fullscreen').onclick=full;
+if(tvMode){$('#tvMusic').hidden=false;}if(!tvMode){function hello(){msg(window.opener,'ready');channel?.postMessage({app:'sorting-ceremony',token,kind:'ready'});}hello();setInterval(hello,2200);}
+else {
+let t;function tvChoose(id){clearTimeout(t);startHall();render($('#audience'),{phase:'thinking',house:null,name:''});t=setTimeout(()=>{render($('#audience'),{phase:'reveal',house:id,name:'',revealId:Date.now()});accent(id)},3000)}
+function tvReset(){clearTimeout(t);startHall();render($('#audience'),{phase:'idle',house:null,name:''})}
+watchGamepad(tvChoose,tvReset,null);
+if(params.has('controls')){
+ const panel=$('#pointerPanel'),opener=$('#pointerLaunch');opener.hidden=false;panel.hidden=false;
+ $('#pointerHouses').innerHTML=houses.map(h=>'<button data-pick="'+h.id+'" style="background:'+h.color+';color:'+(h.id==='hufflepuff'?'#161104':'#fff')+'">'+h.name+'</button>').join('');
+ opener.onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden)$('#pointerHouses button').focus()};
+ $('#pointerHouses').onclick=e=>{const b=e.target.closest('[data-pick]');if(b){panel.hidden=true;tvChoose(b.dataset.pick);opener.focus();opener.blur()}};
+ $('#pointerReset').onclick=()=>{tvReset();panel.hidden=true};$('#pointerHide').onclick=()=>{panel.hidden=true;opener.focus()};
+}
+document.addEventListener('keydown',e=>{if(e.repeat)return;let k=e.key.toLowerCase();let m={gamepada:'slytherin',gamepadb:'gryffindor',gamepadx:'ravenclaw',gamepady:'hufflepuff',a:'slytherin',b:'gryffindor',x:'ravenclaw',y:'hufflepuff','1':'gryffindor','2':'slytherin','3':'ravenclaw','4':'hufflepuff'};const target=m[k]||m[String(e.code||'').toLowerCase()];if(target){e.preventDefault();tvChoose(target)}else if(k==='escape'||k==='r'||k==='gamepadleftshoulder')tvReset()})
+}
+}else{
+stageMarkup($('#preview'));render($('#preview'),state);
+$('#houses').innerHTML=houses.map((h,i)=>'<button class="house" data-house="'+h.id+'" style="--color:'+h.color+';--deep:'+h.deep+';--accent:'+h.accent+'"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#'+h.symbol+'"/></svg><strong>'+h.name+'</strong><small>'+h.short+' · '+(i+1)+'</small></button>').join('');
+function updateLink(){const up=linked&&Date.now()-lastSeen<7500&&!(stageWindow?.closed);$('#connection').classList.toggle('connected',up);$('#connectionText').textContent=up?'TV stage connected':stageWindow&&!stageWindow.closed?'Connecting to TV stage…':'TV window not open';$('#launch').textContent=up?'Focus TV stage':'Open TV stage';}
+setInterval(updateLink,1000);
+$('#launch').onclick=()=>{if(stageWindow&&!stageWindow.closed){stageWindow.focus();return}const u=new URL(location.href);u.search='';u.searchParams.set('stage',token);u.hash='';stageWindow=window.open(u.href,'sorting-stage-'+token,'popup,width=1100,height=680,resizable=yes');linked=false;$('#alert').textContent=stageWindow?'':'Allow pop-ups for this page, then click Open TV stage again.';updateLink();};
+function finish(){if(!pending)return;clearTimeout(timer);state={phase:'reveal',house:pending.house,name:pending.name,revealId:Date.now()};const h=houses.find(x=>x.id===pending.house);pending=null;$('#skip').disabled=true;$('#readout').textContent='Revealed: '+h.name+(state.name?' · '+state.name:'');publish();accent(h.id);}
+function choose(id){if(!houses.some(x=>x.id===id))return;clearTimeout(timer);startHall();pending={house:id,name:$('#name').value.trim()};$('#alert').textContent='';if($('#suspense').checked){state={phase:'thinking',house:null,name:pending.name};$('#readout').textContent='Hat is deliberating…';$('#skip').disabled=false;publish();timer=setTimeout(finish,3000)}else finish();}
+function reset(){clearTimeout(timer);startHall();pending=null;state={phase:'idle',house:null,name:''};$('#name').value='';$('#skip').disabled=true;$('#readout').textContent='Ready for the next guest.';publish();}
+$('#houses').addEventListener('click',e=>{const b=e.target.closest('button[data-house]');if(b)choose(b.dataset.house)});$('#reset').onclick=reset;$('#skip').onclick=finish;watchGamepad(choose,reset,$('#padStatus'));
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(e.key==='Escape'){reset();return;}if(e.target.matches('input,textarea,select'))return;const padKeys={a:'slytherin',b:'gryffindor',x:'ravenclaw',y:'hufflepuff'};if(padKeys[e.key.toLowerCase()]){e.preventDefault();choose(padKeys[e.key.toLowerCase()]);return;}const idx=Number(e.key)-1;if(idx>=0&&idx<4&&e.key.length===1){e.preventDefault();choose(houses[idx].id)}});
+}
+</script>
+</body></html>
